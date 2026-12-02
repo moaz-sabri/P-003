@@ -1,6 +1,6 @@
 {
   "name": "knowledge-cards",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,5 +15,7 @@
   },
   "devDependencies": {
     "fake-indexeddb": "^6.0.0"
-  }
+  },
+  "license": "MIT",
+  "description": "Personal local-first flashcard and knowledge app (static PWA)"
 }

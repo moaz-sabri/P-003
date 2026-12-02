@@ -1,59 +1,62 @@
 # Knowledge Cards
 
-تطبيق محلي (Local-First) لإدارة المعرفة بالبطاقات. ملفات ثابتة فقط: لا Node ولا PHP ولا build ولا عملية تشغيل.
+[العربية](README.ar.md) · English
 
-## التشغيل
-- **استضافة عادية/مشتركة:** ارفع محتويات `app/` كما هي (يوجد `.htaccess` لـ Apache). المسارات نسبية والتوجيه بـ `#/` فيعمل في أي مجلد فرعي.
-- **Docker:** `docker compose up -d --build` ثم http://localhost:8033
-- **محلياً للتطوير:** `npm run dev` (خادم ثابت بلا مكتبات) — أو افتح `app/` بأي خادم ثابت.
-- **الاختبارات:** `npm install && npm test`
+A personal, **local-first** flashcard and knowledge app. Your cards live in your browser (IndexedDB), work fully offline, and never leave your device. No backend, no accounts, no tracking.
 
-> ملاحظة: IndexedDB وPWA يتطلبان HTTPS (أو localhost) على الاستضافة.
+**Static files only** — no Node, PHP, build step or running process is needed to host it. Upload the `app/` folder to any web host, or run it with Docker.
 
-## القرارات التقنية
-- لا bundler: ES Modules أصلية + CSS عادي → المجلد `app/` هو الموقع نفسه.
-- التخزين: IndexedDB خلف طبقة Repository (`app/js/storage`)، الواجهة لا تلمسه مباشرة.
-- قاعدة مرة واحدة يومياً: فهرس فريد `[card_id, local_date]` في `review_logs` (طبقة البيانات). `local_date` تُخزَّن وقت المراجعة فلا يغيّرها تغيّر المنطقة الزمنية.
-- حذف البطاقة نهائياً يحذف روابطها وسجلاتها في معاملة واحدة؛ الأرشفة هي البديل غير المدمّر. حذف المجموعة يحذف الروابط فقط.
-- لا HTML خام: `h()` يدرج النصوص كنصوص، والأنماط عبر CSSOM (CSP صارم بلا inline).
-- الترجمات في `app/js/i18n/locales/*.js` ويفحصها `npm run check:i18n`.
-- Schema بإصدارات (`storage/db.js`) لترحيل البيانات دون فقدانها.
+## Features
 
-## المراحل
-1 الأساس ✅ · 2 البطاقات والمجموعات ✅ · 3 المراجعة ✅ · 4 الإحصائيات ✅ · 5 البيانات ✅ · 6 المكتبة · 7 PWA والجودة
+- **Cards**: title, meaning, description, example, language, category, tags, pronunciation, notes, favourites, archive, duplicate detection.
+- **Collections**: group cards freely (a card may belong to many), with per-collection statistics.
+- **Daily Review**: every card appears **once per local day** (enforced in the data layer), binary *Know / Don't know*, resume an interrupted session, undo the last rating, keyboard shortcuts.
+- **Statistics**: derived purely from review logs — daily/weekly/monthly activity, success rate, streaks, difficult cards.
+- **Public Library**: 14 offline packs / 300 ready cards (German, English, Technology, Business) imported as independent, editable cards.
+- **Import / Export**: JSON and CSV, full backup, with Add / Merge / Replace modes and explicit confirmation. Atomic: any error means no change.
+- **PWA**: installable, offline, safe updates that never touch your data.
+- **i18n & a11y**: Arabic (RTL), English, German; keyboard friendly, light/dark themes.
 
-## قواعد المراجعة (المرحلة 3)
-- الأهلية: بطاقات نشطة غير مراجَعة في **التاريخ المحلي** الحالي، بصرف النظر عن الجلسة أو المجموعة؛ تُزال التكرارات بمعرف البطاقة.
-- جلسة نشطة واحدة فقط؛ بدء جلسة جديدة يغلق السابقة (سجلاتها تبقى). الجلسة تحفظ ترتيب البطاقات، والاستئناف يعرض أول بطاقة غير مراجَعة.
-- جلسة يوم سابق تنتهي (`expired`) ولا يمكن التقييم عليها؛ البطاقات المضافة خلال اليوم تدخل عند بدء جلسة جديدة.
-- التراجع يحذف آخر سجل في الجلسة نفسها فقط (حقل `seq`)، ويعيد فتح الجلسة إن كانت اكتملت للتو؛ الإحصائيات تُحسب من السجلات فلا تحتسبه.
-- مدة البطاقة تُقصّ عند 10 دقائق حتى لا يضخّمها الخمول.
-- الاختصارات: مسافة/Enter إظهار الإجابة، 1 لا أعرف، 2 أعرف، Z تراجع؛ تتعطل داخل حقول الإدخال والنوافذ.
+## Quick start
 
-## الإحصائيات (المرحلة 4)
-- كل الأرقام تُحسب من `review_logs` فقط (`core/stats.js`)، فلا عدّادات مخزّنة، والتراجع لا يترك أثراً.
-- البطاقة في مجموعتين تُحتسب مرة في الإجمالي العام ومرة في كل مجموعة، دون تكرار داخل الرقم نفسه.
-- "الإجابات المتتالية" = عدد «أعرف» المتتالية حتى آخر مراجعة. الأسابيع تبدأ الاثنين.
-- فلتر/فرز «الأصعب» إحصائي فقط ولا يؤثر على المراجعة اليومية.
+| Goal | Command |
+|---|---|
+| Run locally (dependency-free server) | `npm run dev` → http://127.0.0.1:8080 |
+| Run with Docker | `docker compose up -d --build` → http://localhost:8033 |
+| Shared hosting / Apache | upload the contents of `app/` (an `.htaccess` is included) |
+| Tests | `npm install && npm test` |
 
-## البيانات (المرحلة 5)
-- صيغة الملف: `{format:"knowledge-cards", kind, schema_version, exported_at, data}`؛ الأنواع: backup (كل شيء + سجلات المراجعة + الإعدادات) · cards · collections · card · collection (بلا سجلات).
-- الاستيراد: نوع الملف وحجمه (JSON ≤ 25MB، CSV ≤ 10MB) → تحليل JSON (لا eval) → تحقق وتنظيف (حقول معروفة فقط، المفاتيح المشتقة تُعاد حسابها، المراجع والمعرفات، إصدار Schema) → كشف التكرار → ملخص → اختيار الوضع → تنفيذ في **معاملة واحدة** (أي خطأ = لا تغيير).
-- الأوضاع: Add (الجديد فقط) · Merge (الأحدث يفوز + اتحاد العلاقات والسجلات) · Replace (للنسخة الكاملة فقط، بتحذير وتأكيد، مع خيار تنزيل نسخة من البيانات الحالية أولاً). CSV: Add فقط.
-- التكرار لا يُدمج أبداً: يعرضه الملخص ويختار المستخدم «احتفظ بالبطاقتين» أو «تخطَّ».
-- سجل واحد لكل بطاقة/يوم يُحترم أيضاً في الاستيراد (التعارض يُتخطّى).
-- CSV: UTF-8 مع BOM، أعمدة: title, meaning, description, example, language, category, tags, pronunciation, notes, collections, favorite, custom_fields (الوسوم والمجموعات مفصولة بـ `;`)، ويقبل `,` `;` Tab كفاصل. الخلايا التي تبدأ بـ `= + - @` تُسبق بـ `'` عند التصدير لمنع تنفيذ الصيغ في Excel.
+Service Worker / install requires **HTTPS** (or `localhost`).
 
+## Documentation
 
-## المكتبة العامة (المرحلة 6)
-- 14 حزمة / 300 بطاقة في `app/library/` (ملفات JSON ثابتة، تعمل دون اتصال).
-- الاستيراد ينسخ البطاقات كبطاقات مستقلة قابلة للتعديل، مع حفظ المصدر فقط (`source_id`, `source_version`).
-- إعادة الاستيراد لا تكرّر البطاقات، والمشابهة تُتخطى أو تُستورد بقرار المستخدم.
-- لإضافة مصدر أونلاين لاحقاً: نفّذ `listPacks()` و`getPack()` وأضفه إلى `sources` (لم يُنفَّذ الآن).
+| Document | Audience |
+|---|---|
+| [User guide](docs/USER_GUIDE.md) · [دليل الاستخدام](docs/USER_GUIDE.ar.md) | End users |
+| [Deployment](docs/DEPLOYMENT.md) | Whoever hosts it |
+| [Architecture](docs/ARCHITECTURE.md) | Developers: layers, rules, design decisions |
+| [Development guide](docs/DEVELOPMENT.md) | Developers: setup, tests, how to extend |
+| [Data format](docs/DATA_FORMAT.md) | Import/export, backups, integrations |
+| [Roadmap & history](docs/ROADMAP.md) | Everyone |
+| [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) | Contributors |
 
-## PWA والعمل دون اتصال (المرحلة 7)
-- `app/sw.js`: تخزين مسبق لكل ملفات التطبيق والمكتبة (cache-first)، والتنقل دون اتصال يعود إلى `index.html`.
-- **بعد أي تعديل على ملفات `app/` شغّل `npm run build:sw`** (يحدّث قائمة الملفات ونسخة الكاش). اختبار `pwa.test.mjs` يفشل إذا نسيت ذلك.
-- التحديث: عند وجود نسخة جديدة يظهر إشعار «تحديث»؛ بعد الضغط تُفعَّل وتُعاد تحميل الصفحة. البيانات في IndexedDB ولا يلمسها الـ Service Worker.
-- يحتاج Service Worker إلى HTTPS أو localhost؛ وعلى http عادي يعمل التطبيق بلا تثبيت.
-- `manifest.webmanifest` وأيقونات 192/512/maskable/SVG في `app/icons/`.
+## Project layout
+
+```
+app/        the site root (served as-is)
+  js/core   pure logic: dates, text, search, stats, csv, router
+  js/storage  IndexedDB + repositories
+  js/services  business rules (cards, review, stats, backup, library)
+  js/ui, js/pages  DOM components and screens
+  js/i18n   ar / en / de
+  library/  offline public packs
+  sw.js     Service Worker (generated precache list)
+tests/      node:test + fake-indexeddb
+tools/      dev server, i18n check, Service Worker builder
+docker/     nginx config
+docs/       documentation
+```
+
+## License
+
+[MIT](LICENSE)
