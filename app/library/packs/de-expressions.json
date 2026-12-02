@@ -1,0 +1,247 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "de-expressions",
+ "version": 1,
+ "cards": [
+  {
+   "key": "guten-morgen",
+   "title": "Guten Morgen!",
+   "meaning": "صباح الخير!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "guten-tag",
+   "title": "Guten Tag!",
+   "meaning": "طاب يومك! (تحية نهارية)",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "guten-abend",
+   "title": "Guten Abend!",
+   "meaning": "مساء الخير!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "gute-nacht",
+   "title": "Gute Nacht!",
+   "meaning": "تصبح على خير!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "auf-wiedersehen",
+   "title": "Auf Wiedersehen!",
+   "meaning": "إلى اللقاء!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "bis-spaeter",
+   "title": "Bis später!",
+   "meaning": "أراك لاحقاً!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "danke-schoen",
+   "title": "Danke schön!",
+   "meaning": "شكراً جزيلاً!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "bitte-schoen",
+   "title": "Bitte schön.",
+   "meaning": "عفواً / تفضّل",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "entschuldigung",
+   "title": "Entschuldigung!",
+   "meaning": "عذراً! / المعذرة!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "es-tut-mir-leid",
+   "title": "Es tut mir leid.",
+   "meaning": "أنا آسف.",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "wie-geht-s",
+   "title": "Wie geht's?",
+   "meaning": "كيف حالك؟",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "mir-geht-s-gut-danke",
+   "title": "Mir geht's gut, danke.",
+   "meaning": "أنا بخير، شكراً.",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "wie-bitte",
+   "title": "Wie bitte?",
+   "meaning": "عفواً؟ (لم أسمع أو لم أفهم)",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "ich-verstehe-nicht",
+   "title": "Ich verstehe nicht.",
+   "meaning": "لا أفهم.",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "koennen-sie-das-wiederholen",
+   "title": "Können Sie das wiederholen?",
+   "meaning": "هل يمكنك إعادة ذلك؟",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "sprechen-sie-bitte-langsamer",
+   "title": "Sprechen Sie bitte langsamer.",
+   "meaning": "تحدّث ببطء من فضلك.",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "wie-viel-kostet-das",
+   "title": "Wie viel kostet das?",
+   "meaning": "كم يكلّف هذا؟",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "ich-haette-gern-einen-kaffee",
+   "title": "Ich hätte gern einen Kaffee.",
+   "meaning": "أودّ فنجان قهوة.",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "wo-ist-die-toilette",
+   "title": "Wo ist die Toilette?",
+   "meaning": "أين المرحاض؟",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "kein-problem",
+   "title": "Kein Problem.",
+   "meaning": "لا مشكلة.",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "viel-glueck",
+   "title": "Viel Glück!",
+   "meaning": "حظاً موفقاً!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "gesundheit",
+   "title": "Gesundheit!",
+   "meaning": "(يُقال عند العطس) صحة وعافية!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "alles-gute",
+   "title": "Alles Gute!",
+   "meaning": "كل التمنيات الطيبة!",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  },
+  {
+   "key": "guten-appetit",
+   "title": "Guten Appetit!",
+   "meaning": "بالهناء والشفاء! (عند الأكل)",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "phrase"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "en-expressions",
+ "version": 1,
+ "cards": [
+  {
+   "key": "how-come",
+   "title": "How come?",
+   "meaning": "كيف حدث ذلك؟ / لماذا؟ (غير رسمي)",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "You're leaving already? How come?"
+  },
+  {
+   "key": "it-depends",
+   "title": "It depends.",
+   "meaning": "الأمر يعتمد على الظروف.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "Will you come? It depends on the weather."
+  },
+  {
+   "key": "let-me-know",
+   "title": "Let me know.",
+   "meaning": "أخبرني.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "Let me know if you need help."
+  },
+  {
+   "key": "keep-in-touch",
+   "title": "Keep in touch.",
+   "meaning": "ابقَ على تواصل.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "It was great to meet you. Keep in touch."
+  },
+  {
+   "key": "i-m-looking-forward-to-it",
+   "title": "I'm looking forward to it.",
+   "meaning": "أتطلّع إلى ذلك.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "The trip is next week and I'm looking forward to it."
+  },
+  {
+   "key": "no-worries",
+   "title": "No worries.",
+   "meaning": "لا تقلق / لا بأس.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "Sorry I'm late. — No worries."
+  },
+  {
+   "key": "fair-enough",
+   "title": "Fair enough.",
+   "meaning": "معقول / حسناً.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "You want to wait? Fair enough."
+  },
+  {
+   "key": "as-far-as-i-know",
+   "title": "As far as I know",
+   "meaning": "على حدّ علمي",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "As far as I know, the shop is closed."
+  },
+  {
+   "key": "by-the-way",
+   "title": "By the way",
+   "meaning": "بالمناسبة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "By the way, did you call him?"
+  },
+  {
+   "key": "in-the-long-run",
+   "title": "In the long run",
+   "meaning": "على المدى البعيد",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "Saving money pays off in the long run."
+  },
+  {
+   "key": "it-makes-sense",
+   "title": "It makes sense.",
+   "meaning": "هذا منطقي.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "If you explain it like that, it makes sense."
+  },
+  {
+   "key": "i-ll-get-back-to-you",
+   "title": "I'll get back to you.",
+   "meaning": "سأعاود التواصل معك.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "I need to check first. I'll get back to you."
+  },
+  {
+   "key": "take-your-time",
+   "title": "Take your time.",
+   "meaning": "خذ وقتك.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "There's no rush. Take your time."
+  },
+  {
+   "key": "to-be-honest",
+   "title": "To be honest",
+   "meaning": "بصراحة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "To be honest, I didn't like it."
+  },
+  {
+   "key": "sooner-or-later",
+   "title": "Sooner or later",
+   "meaning": "عاجلاً أم آجلاً",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "Sooner or later you'll have to decide."
+  },
+  {
+   "key": "on-the-other-hand",
+   "title": "On the other hand",
+   "meaning": "من ناحية أخرى",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "It's cheap. On the other hand, it's slow."
+  },
+  {
+   "key": "just-in-case",
+   "title": "Just in case",
+   "meaning": "تحسّباً لأي طارئ",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "Take an umbrella just in case."
+  },
+  {
+   "key": "never-mind",
+   "title": "Never mind.",
+   "meaning": "لا يهم / انسَ الأمر.",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "phrase"
+   ],
+   "example": "I can't find it. Never mind, I'll buy another."
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "biz-marketing",
+ "version": 1,
+ "cards": [
+  {
+   "key": "brand",
+   "title": "brand",
+   "meaning": "علامة تجارية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "target-audience",
+   "title": "target audience",
+   "meaning": "الجمهور المستهدف",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "market-segmentation",
+   "title": "market segmentation",
+   "meaning": "تجزئة السوق",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "value-proposition",
+   "title": "value proposition",
+   "meaning": "عرض القيمة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "conversion-rate",
+   "title": "conversion rate",
+   "meaning": "معدل التحويل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "sales-funnel",
+   "title": "sales funnel",
+   "meaning": "قمع المبيعات",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "lead",
+   "title": "lead",
+   "meaning": "عميل محتمل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "call-to-action-cta",
+   "title": "call to action (CTA)",
+   "meaning": "دعوة لاتخاذ إجراء",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "engagement",
+   "title": "engagement",
+   "meaning": "التفاعل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "customer-retention",
+   "title": "customer retention",
+   "meaning": "الاحتفاظ بالعملاء",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "churn",
+   "title": "churn",
+   "meaning": "معدل فقدان العملاء",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "a-b-testing",
+   "title": "A/B testing",
+   "meaning": "اختبار A/B (مقارنة نسختين)",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "content-marketing",
+   "title": "content marketing",
+   "meaning": "التسويق بالمحتوى",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "influencer",
+   "title": "influencer",
+   "meaning": "مؤثّر",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "positioning",
+   "title": "positioning",
+   "meaning": "التموضع في السوق",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "unique-selling-point-usp",
+   "title": "unique selling point (USP)",
+   "meaning": "نقطة البيع الفريدة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "customer-persona",
+   "title": "customer persona",
+   "meaning": "شخصية العميل النموذجية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "cost-per-click-cpc",
+   "title": "cost per click (CPC)",
+   "meaning": "تكلفة النقرة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "impressions",
+   "title": "impressions",
+   "meaning": "مرات الظهور",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  },
+  {
+   "key": "loyalty-program",
+   "title": "loyalty program",
+   "meaning": "برنامج الولاء",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "marketing"
+   ]
+  }
+ ]
+}

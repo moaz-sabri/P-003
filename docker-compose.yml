@@ -1,42 +1,18 @@
 services:
   web:
-    build: { context: ., target: web }
+    build: .
     restart: unless-stopped
-    container_name: P-003
+    container_name: knowledge-cards
     ports:
       - "${PORT:-8033}:8080"
-    depends_on: [php]
+    volumes:
+      - ./app:/usr/share/nginx/html:ro   # live edit in development; remove for a sealed image
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     healthcheck:
-      test:
-        [
-          "CMD",
-          "wget",
-          "-q",
-          "-O",
-          "/dev/null",
-          "http://127.0.0.1:8033/api/health",
-        ]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 5s
-
-  php:
-    build: { context: ., target: php }
-    restart: unless-stopped
-    environment:
-      ENVIRONMENT: ${ENVIRONMENT:-production}
-      DATABASE_PATH: /app/api/var/sync.sqlite
-    volumes:
-      - sync-data:/app/api/var
-    read_only: true
-    tmpfs: [/tmp]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-
-volumes:
-  sync-data:

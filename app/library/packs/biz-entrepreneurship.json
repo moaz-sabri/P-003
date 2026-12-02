@@ -1,0 +1,207 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "biz-entrepreneurship",
+ "version": 1,
+ "cards": [
+  {
+   "key": "startup",
+   "title": "startup",
+   "meaning": "شركة ناشئة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "business-model",
+   "title": "business model",
+   "meaning": "نموذج العمل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "minimum-viable-product-mvp",
+   "title": "minimum viable product (MVP)",
+   "meaning": "الحد الأدنى من المنتج القابل للتسويق",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "pitch",
+   "title": "pitch",
+   "meaning": "عرض تقديمي لإقناع المستثمرين",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "venture-capital",
+   "title": "venture capital",
+   "meaning": "رأس المال الجريء",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "seed-funding",
+   "title": "seed funding",
+   "meaning": "تمويل المرحلة التأسيسية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "bootstrapping",
+   "title": "bootstrapping",
+   "meaning": "التمويل الذاتي",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "pivot",
+   "title": "pivot",
+   "meaning": "تغيير مسار العمل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "scalability",
+   "title": "scalability",
+   "meaning": "القابلية للتوسع",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "burn-rate",
+   "title": "burn rate",
+   "meaning": "معدل استهلاك النقد",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "runway",
+   "title": "runway",
+   "meaning": "المدة المتبقية قبل نفاد النقد",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "equity",
+   "title": "equity",
+   "meaning": "حصة الملكية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "valuation",
+   "title": "valuation",
+   "meaning": "التقييم المالي للشركة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "incubator",
+   "title": "incubator",
+   "meaning": "حاضنة أعمال",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "accelerator",
+   "title": "accelerator",
+   "meaning": "مسرّعة أعمال",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "product-market-fit",
+   "title": "product-market fit",
+   "meaning": "ملاءمة المنتج للسوق",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "exit-strategy",
+   "title": "exit strategy",
+   "meaning": "استراتيجية الخروج",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "competitive-advantage",
+   "title": "competitive advantage",
+   "meaning": "الميزة التنافسية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "business-plan",
+   "title": "business plan",
+   "meaning": "خطة العمل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  },
+  {
+   "key": "revenue-stream",
+   "title": "revenue stream",
+   "meaning": "مصدر دخل",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "entrepreneurship"
+   ]
+  }
+ ]
+}

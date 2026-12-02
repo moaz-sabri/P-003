@@ -1,0 +1,217 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "tech-databases",
+ "version": 1,
+ "cards": [
+  {
+   "key": "database",
+   "title": "database",
+   "meaning": "قاعدة بيانات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "table",
+   "title": "table",
+   "meaning": "جدول",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "row",
+   "title": "row",
+   "meaning": "صف",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "column",
+   "title": "column",
+   "meaning": "عمود",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "primary-key",
+   "title": "primary key",
+   "meaning": "المفتاح الأساسي",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "foreign-key",
+   "title": "foreign key",
+   "meaning": "المفتاح الأجنبي",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "index",
+   "title": "index",
+   "meaning": "فهرس (لتسريع البحث)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "query",
+   "title": "query",
+   "meaning": "استعلام",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "sql",
+   "title": "SQL",
+   "meaning": "لغة الاستعلام الهيكلية",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "join",
+   "title": "JOIN",
+   "meaning": "ربط جدولين أو أكثر في استعلام",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "transaction",
+   "title": "transaction",
+   "meaning": "معاملة (عمليات تنجح معاً أو تفشل معاً)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "acid",
+   "title": "ACID",
+   "meaning": "الذرّية والاتساق والعزل والديمومة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "normalization",
+   "title": "normalization",
+   "meaning": "التطبيع (تقليل التكرار في التصميم)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "migration",
+   "title": "migration",
+   "meaning": "ترحيل المخطط",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "nosql",
+   "title": "NoSQL",
+   "meaning": "قواعد بيانات غير علائقية",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "schema",
+   "title": "schema",
+   "meaning": "المخطط (بنية البيانات)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "view",
+   "title": "view",
+   "meaning": "عرض (استعلام محفوظ كجدول افتراضي)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "stored-procedure",
+   "title": "stored procedure",
+   "meaning": "إجراء مخزَّن",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "deadlock",
+   "title": "deadlock",
+   "meaning": "جمود (معاملتان تنتظر كل منهما الأخرى)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "replication",
+   "title": "replication",
+   "meaning": "النسخ المتماثل بين الخوادم",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  },
+  {
+   "key": "sharding",
+   "title": "sharding",
+   "meaning": "التجزئة (توزيع البيانات على عدة خوادم)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "database"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "de-verbs",
+ "version": 1,
+ "cards": [
+  {
+   "key": "sein",
+   "title": "sein",
+   "meaning": "يكون",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich bin müde."
+  },
+  {
+   "key": "haben",
+   "title": "haben",
+   "meaning": "يملك / لديه",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich habe Hunger."
+  },
+  {
+   "key": "werden",
+   "title": "werden",
+   "meaning": "يصبح / سوف",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Er wird Arzt."
+  },
+  {
+   "key": "koennen",
+   "title": "können",
+   "meaning": "يستطيع",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich kann schwimmen."
+  },
+  {
+   "key": "muessen",
+   "title": "müssen",
+   "meaning": "يجب عليه",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich muss arbeiten."
+  },
+  {
+   "key": "wollen",
+   "title": "wollen",
+   "meaning": "يريد",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich will Deutsch lernen."
+  },
+  {
+   "key": "sollen",
+   "title": "sollen",
+   "meaning": "ينبغي عليه",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Du sollst mehr schlafen."
+  },
+  {
+   "key": "duerfen",
+   "title": "dürfen",
+   "meaning": "يُسمح له",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Hier darf man nicht parken."
+  },
+  {
+   "key": "machen",
+   "title": "machen",
+   "meaning": "يفعل / يصنع",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Was machst du?"
+  },
+  {
+   "key": "gehen",
+   "title": "gehen",
+   "meaning": "يذهب / يمشي",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Wir gehen nach Hause."
+  },
+  {
+   "key": "kommen",
+   "title": "kommen",
+   "meaning": "يأتي",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Woher kommst du?"
+  },
+  {
+   "key": "brauchen",
+   "title": "brauchen",
+   "meaning": "يحتاج / يحتاج إلى",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich brauche Hilfe."
+  },
+  {
+   "key": "sagen",
+   "title": "sagen",
+   "meaning": "يقول",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Was sagst du?"
+  },
+  {
+   "key": "sehen",
+   "title": "sehen",
+   "meaning": "يرى",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich sehe einen Vogel."
+  },
+  {
+   "key": "geben",
+   "title": "geben",
+   "meaning": "يعطي",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Gib mir bitte das Buch."
+  },
+  {
+   "key": "nehmen",
+   "title": "nehmen",
+   "meaning": "يأخذ",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich nehme den Bus."
+  },
+  {
+   "key": "finden",
+   "title": "finden",
+   "meaning": "يجد",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich finde meinen Schlüssel nicht."
+  },
+  {
+   "key": "wissen",
+   "title": "wissen",
+   "meaning": "يعرف (معلومة)",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich weiß es nicht."
+  },
+  {
+   "key": "kennen",
+   "title": "kennen",
+   "meaning": "يعرف (شخصاً أو مكاناً)",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich kenne ihn gut."
+  },
+  {
+   "key": "lernen",
+   "title": "lernen",
+   "meaning": "يتعلّم",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich lerne jeden Tag."
+  },
+  {
+   "key": "arbeiten",
+   "title": "arbeiten",
+   "meaning": "يعمل",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Er arbeitet bei einer Firma."
+  },
+  {
+   "key": "wohnen",
+   "title": "wohnen",
+   "meaning": "يسكن",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Wir wohnen in einer kleinen Stadt."
+  },
+  {
+   "key": "verstehen",
+   "title": "verstehen",
+   "meaning": "يفهم",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Ich verstehe dich nicht."
+  },
+  {
+   "key": "sprechen",
+   "title": "sprechen",
+   "meaning": "يتحدث",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "verb"
+   ],
+   "example": "Sprichst du Englisch?"
+  }
+ ]
+}

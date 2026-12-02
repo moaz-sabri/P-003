@@ -1,0 +1,249 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "de-a2",
+ "version": 1,
+ "cards": [
+  {
+   "key": "die-erfahrung",
+   "title": "die Erfahrung",
+   "meaning": "الخبرة / التجربة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Ich habe viel Erfahrung im Verkauf."
+  },
+  {
+   "key": "die-gelegenheit",
+   "title": "die Gelegenheit",
+   "meaning": "الفرصة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Das ist eine gute Gelegenheit."
+  },
+  {
+   "key": "der-unterschied",
+   "title": "der Unterschied",
+   "meaning": "الفرق",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Was ist der Unterschied?"
+  },
+  {
+   "key": "die-meinung",
+   "title": "die Meinung",
+   "meaning": "الرأي",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Meiner Meinung nach ist das richtig."
+  },
+  {
+   "key": "die-entscheidung",
+   "title": "die Entscheidung",
+   "meaning": "القرار",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Das war eine schwere Entscheidung."
+  },
+  {
+   "key": "der-termin",
+   "title": "der Termin",
+   "meaning": "الموعد",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Ich habe morgen einen Termin beim Arzt."
+  },
+  {
+   "key": "die-bewerbung",
+   "title": "die Bewerbung",
+   "meaning": "طلب التوظيف",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Ich schreibe eine Bewerbung."
+  },
+  {
+   "key": "der-lebenslauf",
+   "title": "der Lebenslauf",
+   "meaning": "السيرة الذاتية",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Der Lebenslauf muss aktuell sein."
+  },
+  {
+   "key": "die-wohnung",
+   "title": "die Wohnung",
+   "meaning": "الشقة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Die Wohnung hat drei Zimmer."
+  },
+  {
+   "key": "die-miete",
+   "title": "die Miete",
+   "meaning": "الإيجار",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Die Miete ist zu hoch."
+  },
+  {
+   "key": "der-vertrag",
+   "title": "der Vertrag",
+   "meaning": "العقد",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Bitte unterschreiben Sie den Vertrag."
+  },
+  {
+   "key": "die-rechnung",
+   "title": "die Rechnung",
+   "meaning": "الفاتورة / الحساب",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Kann ich bitte die Rechnung haben?"
+  },
+  {
+   "key": "die-gesundheit",
+   "title": "die Gesundheit",
+   "meaning": "الصحة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Gesundheit ist wichtig."
+  },
+  {
+   "key": "die-umwelt",
+   "title": "die Umwelt",
+   "meaning": "البيئة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Wir müssen die Umwelt schützen."
+  },
+  {
+   "key": "die-nachricht",
+   "title": "die Nachricht",
+   "meaning": "الرسالة / الخبر",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Ich habe eine Nachricht bekommen."
+  },
+  {
+   "key": "die-verspaetung",
+   "title": "die Verspätung",
+   "meaning": "التأخير",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Der Zug hat Verspätung."
+  },
+  {
+   "key": "wahrscheinlich",
+   "title": "wahrscheinlich",
+   "meaning": "على الأرجح",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Es regnet wahrscheinlich morgen."
+  },
+  {
+   "key": "eigentlich",
+   "title": "eigentlich",
+   "meaning": "في الواقع",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Eigentlich wollte ich früher kommen."
+  },
+  {
+   "key": "trotzdem",
+   "title": "trotzdem",
+   "meaning": "مع ذلك",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Es regnet, trotzdem gehen wir spazieren."
+  },
+  {
+   "key": "deshalb",
+   "title": "deshalb",
+   "meaning": "لذلك",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Ich bin müde, deshalb gehe ich schlafen."
+  },
+  {
+   "key": "ausserdem",
+   "title": "außerdem",
+   "meaning": "بالإضافة إلى ذلك",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Außerdem habe ich noch eine Frage."
+  },
+  {
+   "key": "vielleicht",
+   "title": "vielleicht",
+   "meaning": "ربما",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A2"
+   ],
+   "example": "Vielleicht kommt er später."
+  }
+ ]
+}

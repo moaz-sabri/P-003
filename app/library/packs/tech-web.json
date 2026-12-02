@@ -1,0 +1,227 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "tech-web",
+ "version": 1,
+ "cards": [
+  {
+   "key": "html",
+   "title": "HTML",
+   "meaning": "لغة ترميز النص التشعبي",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "css",
+   "title": "CSS",
+   "meaning": "صفحات الأنماط المتتالية",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "dom",
+   "title": "DOM",
+   "meaning": "نموذج كائن المستند",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "responsive-design",
+   "title": "responsive design",
+   "meaning": "التصميم المتجاوب مع أحجام الشاشات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "framework",
+   "title": "framework",
+   "meaning": "إطار عمل",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "frontend",
+   "title": "frontend",
+   "meaning": "الواجهة الأمامية",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "backend",
+   "title": "backend",
+   "meaning": "الواجهة الخلفية (جهة الخادم)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "http",
+   "title": "HTTP",
+   "meaning": "بروتوكول نقل النص التشعبي",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "https",
+   "title": "HTTPS",
+   "meaning": "HTTP مع تشفير",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "cookie",
+   "title": "cookie",
+   "meaning": "ملف تعريف الارتباط",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "session",
+   "title": "session",
+   "meaning": "جلسة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "cache",
+   "title": "cache",
+   "meaning": "ذاكرة التخزين المؤقت",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "cdn",
+   "title": "CDN",
+   "meaning": "شبكة توصيل المحتوى",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "cors",
+   "title": "CORS",
+   "meaning": "مشاركة الموارد عبر الأصول المختلفة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "spa-single-page-application",
+   "title": "SPA (single-page application)",
+   "meaning": "تطبيق الصفحة الواحدة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "pwa-progressive-web-app",
+   "title": "PWA (progressive web app)",
+   "meaning": "تطبيق ويب تقدّمي",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "seo",
+   "title": "SEO",
+   "meaning": "تحسين محركات البحث",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "xss-cross-site-scripting",
+   "title": "XSS (cross-site scripting)",
+   "meaning": "حقن نصوص برمجية عبر المواقع",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "csrf-cross-site-request-forgery",
+   "title": "CSRF (cross-site request forgery)",
+   "meaning": "تزوير الطلبات عبر المواقع",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "accessibility",
+   "title": "accessibility",
+   "meaning": "إمكانية الوصول",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "service-worker",
+   "title": "service worker",
+   "meaning": "عامل الخدمة (يتيح العمل دون اتصال)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  },
+  {
+   "key": "bundler",
+   "title": "bundler",
+   "meaning": "أداة تجميع الملفات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "web"
+   ]
+  }
+ ]
+}

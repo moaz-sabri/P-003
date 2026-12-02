@@ -1,0 +1,227 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "tech-programming",
+ "version": 1,
+ "cards": [
+  {
+   "key": "variable",
+   "title": "variable",
+   "meaning": "متغيّر",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "constant",
+   "title": "constant",
+   "meaning": "ثابت",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "function",
+   "title": "function",
+   "meaning": "دالة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "parameter",
+   "title": "parameter",
+   "meaning": "معامل (مُدخل في تعريف الدالة)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "argument",
+   "title": "argument",
+   "meaning": "وسيط (القيمة المُمرَّرة عند الاستدعاء)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "loop",
+   "title": "loop",
+   "meaning": "حلقة تكرارية",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "condition",
+   "title": "condition",
+   "meaning": "شرط",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "array",
+   "title": "array",
+   "meaning": "مصفوفة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "object",
+   "title": "object",
+   "meaning": "كائن",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "class",
+   "title": "class",
+   "meaning": "صنف (فئة)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "inheritance",
+   "title": "inheritance",
+   "meaning": "الوراثة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "recursion",
+   "title": "recursion",
+   "meaning": "العودية (استدعاء الدالة لنفسها)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "scope",
+   "title": "scope",
+   "meaning": "النطاق (مدى رؤية المتغيّر)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "debugging",
+   "title": "debugging",
+   "meaning": "تصحيح الأخطاء",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "compiler",
+   "title": "compiler",
+   "meaning": "مُترجِم",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "syntax",
+   "title": "syntax",
+   "meaning": "قواعد الصياغة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "data-type",
+   "title": "data type",
+   "meaning": "نوع البيانات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "exception",
+   "title": "exception",
+   "meaning": "استثناء (خطأ أثناء التنفيذ)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "refactoring",
+   "title": "refactoring",
+   "meaning": "إعادة هيكلة الكود دون تغيير سلوكه",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "version-control",
+   "title": "version control",
+   "meaning": "التحكم في الإصدارات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "unit-test",
+   "title": "unit test",
+   "meaning": "اختبار وحدة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  },
+  {
+   "key": "time-complexity",
+   "title": "time complexity",
+   "meaning": "تعقيد الوقت (Big O)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "programming"
+   ]
+  }
+ ]
+}

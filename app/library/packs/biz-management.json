@@ -1,0 +1,207 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "biz-management",
+ "version": 1,
+ "cards": [
+  {
+   "key": "delegation",
+   "title": "delegation",
+   "meaning": "التفويض",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "leadership",
+   "title": "leadership",
+   "meaning": "القيادة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "strategy",
+   "title": "strategy",
+   "meaning": "الاستراتيجية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "milestone",
+   "title": "milestone",
+   "meaning": "محطة إنجاز رئيسية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "stakeholder-management",
+   "title": "stakeholder management",
+   "meaning": "إدارة أصحاب المصلحة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "performance-review",
+   "title": "performance review",
+   "meaning": "تقييم الأداء",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "okr-objectives-and-key-results",
+   "title": "OKR (objectives and key results)",
+   "meaning": "الأهداف والنتائج الرئيسية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "swot-analysis",
+   "title": "SWOT analysis",
+   "meaning": "تحليل نقاط القوة والضعف والفرص والتهديدات",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "risk-management",
+   "title": "risk management",
+   "meaning": "إدارة المخاطر",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "scope-creep",
+   "title": "scope creep",
+   "meaning": "زحف النطاق (توسّع المشروع دون ضبط)",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "agile",
+   "title": "agile",
+   "meaning": "المنهجية الرشيقة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "sprint",
+   "title": "sprint",
+   "meaning": "دورة عمل قصيرة محددة المدة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "retrospective",
+   "title": "retrospective",
+   "meaning": "اجتماع استخلاص الدروس",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "resource-allocation",
+   "title": "resource allocation",
+   "meaning": "تخصيص الموارد",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "succession-planning",
+   "title": "succession planning",
+   "meaning": "التخطيط للتعاقب الوظيفي",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "change-management",
+   "title": "change management",
+   "meaning": "إدارة التغيير",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "micromanagement",
+   "title": "micromanagement",
+   "meaning": "الإدارة الدقيقة المفرطة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "accountability",
+   "title": "accountability",
+   "meaning": "المساءلة",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "empowerment",
+   "title": "empowerment",
+   "meaning": "التمكين",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  },
+  {
+   "key": "organizational-culture",
+   "title": "organizational culture",
+   "meaning": "الثقافة التنظيمية",
+   "language": "en",
+   "category": "Business",
+   "tags": [
+    "management"
+   ]
+  }
+ ]
+}

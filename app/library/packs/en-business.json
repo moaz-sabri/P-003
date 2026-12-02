@@ -1,0 +1,227 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "en-business",
+ "version": 1,
+ "cards": [
+  {
+   "key": "revenue",
+   "title": "revenue",
+   "meaning": "الإيرادات",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Our revenue grew by ten percent this year."
+  },
+  {
+   "key": "profit-margin",
+   "title": "profit margin",
+   "meaning": "هامش الربح",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "A higher profit margin means healthier sales."
+  },
+  {
+   "key": "stakeholder",
+   "title": "stakeholder",
+   "meaning": "صاحب مصلحة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Every stakeholder must approve the plan."
+  },
+  {
+   "key": "deadline",
+   "title": "deadline",
+   "meaning": "الموعد النهائي",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "The deadline is Friday."
+  },
+  {
+   "key": "budget",
+   "title": "budget",
+   "meaning": "الميزانية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "We are over budget."
+  },
+  {
+   "key": "invoice",
+   "title": "invoice",
+   "meaning": "فاتورة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Please send the invoice by email."
+  },
+  {
+   "key": "negotiation",
+   "title": "negotiation",
+   "meaning": "التفاوض",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "The negotiation lasted two hours."
+  },
+  {
+   "key": "agenda",
+   "title": "agenda",
+   "meaning": "جدول الأعمال",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Let's review the agenda first."
+  },
+  {
+   "key": "deliverable",
+   "title": "deliverable",
+   "meaning": "مُخرَج قابل للتسليم",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "The first deliverable is due next week."
+  },
+  {
+   "key": "bottleneck",
+   "title": "bottleneck",
+   "meaning": "عنق الزجاجة / نقطة الاختناق",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Approval is the bottleneck in our process."
+  },
+  {
+   "key": "onboarding",
+   "title": "onboarding",
+   "meaning": "تهيئة الموظف الجديد",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Onboarding takes about two weeks."
+  },
+  {
+   "key": "outsourcing",
+   "title": "outsourcing",
+   "meaning": "الاستعانة بمصادر خارجية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Outsourcing reduced our costs."
+  },
+  {
+   "key": "roi-return-on-investment",
+   "title": "ROI (return on investment)",
+   "meaning": "العائد على الاستثمار",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "The ROI of this campaign is positive."
+  },
+  {
+   "key": "cash-flow",
+   "title": "cash flow",
+   "meaning": "التدفق النقدي",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Cash flow is tight this quarter."
+  },
+  {
+   "key": "supply-chain",
+   "title": "supply chain",
+   "meaning": "سلسلة الإمداد",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "The supply chain was disrupted."
+  },
+  {
+   "key": "market-share",
+   "title": "market share",
+   "meaning": "الحصة السوقية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "They hold a large market share."
+  },
+  {
+   "key": "due-diligence",
+   "title": "due diligence",
+   "meaning": "العناية الواجبة (التدقيق قبل الصفقة)",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "The buyer completed due diligence."
+  },
+  {
+   "key": "benchmark",
+   "title": "benchmark",
+   "meaning": "معيار مرجعي للمقارنة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "We use competitors as a benchmark."
+  },
+  {
+   "key": "turnover",
+   "title": "turnover",
+   "meaning": "دوران الموظفين / حجم المبيعات",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "Staff turnover is low."
+  },
+  {
+   "key": "follow-up",
+   "title": "follow up",
+   "meaning": "يتابع (بعد اجتماع أو رسالة)",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "business"
+   ],
+   "example": "I will follow up with you tomorrow."
+  }
+ ]
+}

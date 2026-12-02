@@ -1,0 +1,207 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "en-tech",
+ "version": 1,
+ "cards": [
+  {
+   "key": "algorithm",
+   "title": "algorithm",
+   "meaning": "خوارزمية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "bandwidth",
+   "title": "bandwidth",
+   "meaning": "عرض النطاق الترددي",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "cloud-computing",
+   "title": "cloud computing",
+   "meaning": "الحوسبة السحابية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "encryption",
+   "title": "encryption",
+   "meaning": "التشفير",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "firewall",
+   "title": "firewall",
+   "meaning": "جدار الحماية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "latency",
+   "title": "latency",
+   "meaning": "زمن الاستجابة / التأخير",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "open-source",
+   "title": "open source",
+   "meaning": "مفتوح المصدر",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "operating-system",
+   "title": "operating system",
+   "meaning": "نظام التشغيل",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "artificial-intelligence",
+   "title": "artificial intelligence",
+   "meaning": "الذكاء الاصطناعي",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "machine-learning",
+   "title": "machine learning",
+   "meaning": "تعلّم الآلة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "cybersecurity",
+   "title": "cybersecurity",
+   "meaning": "الأمن السيبراني",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "firmware",
+   "title": "firmware",
+   "meaning": "البرمجية الثابتة",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "server",
+   "title": "server",
+   "meaning": "خادم",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "browser",
+   "title": "browser",
+   "meaning": "متصفح",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "authentication",
+   "title": "authentication",
+   "meaning": "المصادقة (التحقق من الهوية)",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "backup",
+   "title": "backup",
+   "meaning": "نسخة احتياطية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "router",
+   "title": "router",
+   "meaning": "موجّه الشبكة (راوتر)",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "virtual-machine",
+   "title": "virtual machine",
+   "meaning": "آلة افتراضية",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "container",
+   "title": "container",
+   "meaning": "حاوية (مثل Docker)",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  },
+  {
+   "key": "deployment",
+   "title": "deployment",
+   "meaning": "نشر التطبيق أو النظام",
+   "language": "en",
+   "category": "English",
+   "tags": [
+    "technology"
+   ]
+  }
+ ]
+}

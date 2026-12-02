@@ -1,0 +1,258 @@
+{
+ "format": "knowledge-cards-library",
+ "version": 1,
+ "packs": [
+  {
+   "id": "de-a1",
+   "version": 1,
+   "name": {
+    "ar": "مفردات ألمانية A1",
+    "en": "German A1 Vocabulary",
+    "de": "Deutsch A1 Wortschatz"
+   },
+   "description": {
+    "ar": "كلمات أساسية للمبتدئين: البيت والعائلة والطعام والوقت.",
+    "en": "Core words for beginners: home, family, food and time.",
+    "de": "Grundwortschatz für Anfänger: Zuhause, Familie, Essen und Zeit."
+   },
+   "language": "de",
+   "category": "German",
+   "count": 26,
+   "file": "packs/de-a1.json"
+  },
+  {
+   "id": "de-a2",
+   "version": 1,
+   "name": {
+    "ar": "مفردات ألمانية A2",
+    "en": "German A2 Vocabulary",
+    "de": "Deutsch A2 Wortschatz"
+   },
+   "description": {
+    "ar": "كلمات للحياة اليومية والعمل ووصلات الربط الشائعة.",
+    "en": "Words for daily life, work and common connectors.",
+    "de": "Wörter für Alltag, Arbeit und häufige Verbindungswörter."
+   },
+   "language": "de",
+   "category": "German",
+   "count": 22,
+   "file": "packs/de-a2.json"
+  },
+  {
+   "id": "de-verbs",
+   "version": 1,
+   "name": {
+    "ar": "أفعال ألمانية شائعة",
+    "en": "Common Verbs",
+    "de": "Häufige Verben"
+   },
+   "description": {
+    "ar": "أكثر الأفعال استخداماً في الألمانية مع جمل قصيرة.",
+    "en": "The most used German verbs with short sentences.",
+    "de": "Die häufigsten deutschen Verben mit kurzen Sätzen."
+   },
+   "language": "de",
+   "category": "German",
+   "count": 24,
+   "file": "packs/de-verbs.json"
+  },
+  {
+   "id": "de-expressions",
+   "version": 1,
+   "name": {
+    "ar": "تعابير يومية بالألمانية",
+    "en": "Everyday Expressions",
+    "de": "Alltagsausdrücke"
+   },
+   "description": {
+    "ar": "تحيات وجمل جاهزة للمواقف اليومية.",
+    "en": "Greetings and ready-made phrases for daily situations.",
+    "de": "Begrüßungen und fertige Wendungen für den Alltag."
+   },
+   "language": "de",
+   "category": "German",
+   "count": 24,
+   "file": "packs/de-expressions.json"
+  },
+  {
+   "id": "en-business",
+   "version": 1,
+   "name": {
+    "ar": "مفردات الأعمال بالإنجليزية",
+    "en": "Business Vocabulary",
+    "de": "Business-Englisch Wortschatz"
+   },
+   "description": {
+    "ar": "مصطلحات إنجليزية شائعة في بيئة العمل والاجتماعات.",
+    "en": "English terms common in the workplace and meetings.",
+    "de": "Englische Begriffe aus Arbeitswelt und Meetings."
+   },
+   "language": "en",
+   "category": "English",
+   "count": 20,
+   "file": "packs/en-business.json"
+  },
+  {
+   "id": "en-expressions",
+   "version": 1,
+   "name": {
+    "ar": "تعابير إنجليزية شائعة",
+    "en": "Common Expressions",
+    "de": "Häufige englische Wendungen"
+   },
+   "description": {
+    "ar": "عبارات يستخدمها الناطقون بالإنجليزية في الحديث اليومي.",
+    "en": "Phrases native speakers use in everyday talk.",
+    "de": "Wendungen aus dem englischen Alltag."
+   },
+   "language": "en",
+   "category": "English",
+   "count": 18,
+   "file": "packs/en-expressions.json"
+  },
+  {
+   "id": "en-tech",
+   "version": 1,
+   "name": {
+    "ar": "مصطلحات تقنية بالإنجليزية",
+    "en": "Technology Terms",
+    "de": "Technik-Begriffe"
+   },
+   "description": {
+    "ar": "مصطلحات تقنية عامة يصادفها كل مستخدم أو مطوّر.",
+    "en": "General technology terms every user or developer meets.",
+    "de": "Allgemeine Technikbegriffe für Nutzer und Entwickler."
+   },
+   "language": "en",
+   "category": "English",
+   "count": 20,
+   "file": "packs/en-tech.json"
+  },
+  {
+   "id": "tech-programming",
+   "version": 1,
+   "name": {
+    "ar": "أساسيات البرمجة",
+    "en": "Programming Fundamentals",
+    "de": "Programmiergrundlagen"
+   },
+   "description": {
+    "ar": "المفاهيم التي تتكرر في كل لغات البرمجة.",
+    "en": "Concepts that recur in every programming language.",
+    "de": "Konzepte, die in jeder Programmiersprache wiederkehren."
+   },
+   "language": "en",
+   "category": "Technology",
+   "count": 22,
+   "file": "packs/tech-programming.json"
+  },
+  {
+   "id": "tech-web",
+   "version": 1,
+   "name": {
+    "ar": "تطوير الويب",
+    "en": "Web Development",
+    "de": "Webentwicklung"
+   },
+   "description": {
+    "ar": "مصطلحات الواجهة الأمامية والخلفية وأمن الويب.",
+    "en": "Frontend, backend and web security terms.",
+    "de": "Begriffe zu Frontend, Backend und Websicherheit."
+   },
+   "language": "en",
+   "category": "Technology",
+   "count": 22,
+   "file": "packs/tech-web.json"
+  },
+  {
+   "id": "tech-apis",
+   "version": 1,
+   "name": {
+    "ar": "واجهات برمجة التطبيقات",
+    "en": "APIs",
+    "de": "APIs"
+   },
+   "description": {
+    "ar": "مصطلحات تصميم واستهلاك واجهات REST وما يرتبط بها.",
+    "en": "Terms for designing and consuming REST and related APIs.",
+    "de": "Begriffe zu Entwurf und Nutzung von REST- und anderen APIs."
+   },
+   "language": "en",
+   "category": "Technology",
+   "count": 21,
+   "file": "packs/tech-apis.json"
+  },
+  {
+   "id": "tech-databases",
+   "version": 1,
+   "name": {
+    "ar": "قواعد البيانات",
+    "en": "Databases",
+    "de": "Datenbanken"
+   },
+   "description": {
+    "ar": "مصطلحات قواعد البيانات العلائقية وغير العلائقية.",
+    "en": "Relational and non-relational database terms.",
+    "de": "Begriffe zu relationalen und nichtrelationalen Datenbanken."
+   },
+   "language": "en",
+   "category": "Technology",
+   "count": 21,
+   "file": "packs/tech-databases.json"
+  },
+  {
+   "id": "biz-management",
+   "version": 1,
+   "name": {
+    "ar": "مصطلحات الإدارة",
+    "en": "Management Terms",
+    "de": "Management-Begriffe"
+   },
+   "description": {
+    "ar": "مفاهيم القيادة وإدارة الفرق والمشاريع.",
+    "en": "Leadership, team and project management concepts.",
+    "de": "Konzepte zu Führung, Teams und Projekten."
+   },
+   "language": "en",
+   "category": "Business",
+   "count": 20,
+   "file": "packs/biz-management.json"
+  },
+  {
+   "id": "biz-marketing",
+   "version": 1,
+   "name": {
+    "ar": "التسويق",
+    "en": "Marketing",
+    "de": "Marketing"
+   },
+   "description": {
+    "ar": "مصطلحات التسويق التقليدي والرقمي.",
+    "en": "Traditional and digital marketing terms.",
+    "de": "Begriffe aus klassischem und digitalem Marketing."
+   },
+   "language": "en",
+   "category": "Business",
+   "count": 20,
+   "file": "packs/biz-marketing.json"
+  },
+  {
+   "id": "biz-entrepreneurship",
+   "version": 1,
+   "name": {
+    "ar": "ريادة الأعمال",
+    "en": "Entrepreneurship",
+    "de": "Unternehmertum"
+   },
+   "description": {
+    "ar": "لغة الشركات الناشئة والتمويل والنمو.",
+    "en": "The language of startups, funding and growth.",
+    "de": "Die Sprache von Startups, Finanzierung und Wachstum."
+   },
+   "language": "en",
+   "category": "Business",
+   "count": 20,
+   "file": "packs/biz-entrepreneurship.json"
+  }
+ ]
+}

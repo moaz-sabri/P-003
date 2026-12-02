@@ -1,0 +1,217 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "tech-apis",
+ "version": 1,
+ "cards": [
+  {
+   "key": "api-application-programming-interface",
+   "title": "API (application programming interface)",
+   "meaning": "واجهة برمجة التطبيقات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "endpoint",
+   "title": "endpoint",
+   "meaning": "نقطة نهاية",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "rest",
+   "title": "REST",
+   "meaning": "نقل الحالة التمثيلي (أسلوب تصميم)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "request",
+   "title": "request",
+   "meaning": "طلب",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "response",
+   "title": "response",
+   "meaning": "استجابة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "http-method",
+   "title": "HTTP method",
+   "meaning": "أسلوب HTTP (GET وPOST وغيرها)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "status-code",
+   "title": "status code",
+   "meaning": "رمز الحالة (مثل 200 و404)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "json",
+   "title": "JSON",
+   "meaning": "صيغة نصية لتبادل البيانات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "payload",
+   "title": "payload",
+   "meaning": "حمولة البيانات المُرسَلة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "header",
+   "title": "header",
+   "meaning": "ترويسة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "access-token",
+   "title": "access token",
+   "meaning": "رمز الوصول",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "api-key",
+   "title": "API key",
+   "meaning": "مفتاح الواجهة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "oauth",
+   "title": "OAuth",
+   "meaning": "بروتوكول تفويض الوصول",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "rate-limiting",
+   "title": "rate limiting",
+   "meaning": "تحديد معدل الطلبات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "pagination",
+   "title": "pagination",
+   "meaning": "ترقيم الصفحات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "webhook",
+   "title": "webhook",
+   "meaning": "خطّاف ويب (إشعار تلقائي من خادم إلى خادم)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "idempotent",
+   "title": "idempotent",
+   "meaning": "عديم الأثر عند التكرار (نفس النتيجة)",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "versioning",
+   "title": "versioning",
+   "meaning": "إصدارات الواجهة",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "graphql",
+   "title": "GraphQL",
+   "meaning": "لغة استعلام للواجهات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "openapi",
+   "title": "OpenAPI",
+   "meaning": "مواصفة لتوثيق الواجهات",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  },
+  {
+   "key": "timeout",
+   "title": "timeout",
+   "meaning": "مهلة الانتظار",
+   "language": "en",
+   "category": "Technology",
+   "tags": [
+    "api"
+   ]
+  }
+ ]
+}

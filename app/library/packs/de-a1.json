@@ -1,0 +1,293 @@
+{
+ "format": "knowledge-cards-library-pack",
+ "id": "de-a1",
+ "version": 1,
+ "cards": [
+  {
+   "key": "das-haus",
+   "title": "das Haus",
+   "meaning": "البيت / المنزل",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Das Haus ist groß."
+  },
+  {
+   "key": "die-familie",
+   "title": "die Familie",
+   "meaning": "العائلة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Meine Familie wohnt in einer kleinen Stadt."
+  },
+  {
+   "key": "der-freund",
+   "title": "der Freund",
+   "meaning": "الصديق",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Er ist mein Freund."
+  },
+  {
+   "key": "die-schule",
+   "title": "die Schule",
+   "meaning": "المدرسة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Ich gehe zur Schule."
+  },
+  {
+   "key": "das-wasser",
+   "title": "das Wasser",
+   "meaning": "الماء",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Ich trinke Wasser."
+  },
+  {
+   "key": "das-brot",
+   "title": "das Brot",
+   "meaning": "الخبز",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Ich esse Brot zum Frühstück."
+  },
+  {
+   "key": "die-arbeit",
+   "title": "die Arbeit",
+   "meaning": "العمل",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Die Arbeit beginnt um acht Uhr."
+  },
+  {
+   "key": "der-tag",
+   "title": "der Tag",
+   "meaning": "اليوم",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Guten Tag!"
+  },
+  {
+   "key": "die-woche",
+   "title": "die Woche",
+   "meaning": "الأسبوع",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Die Woche hat sieben Tage."
+  },
+  {
+   "key": "das-jahr",
+   "title": "das Jahr",
+   "meaning": "السنة / العام",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Ein Jahr hat zwölf Monate."
+  },
+  {
+   "key": "die-stadt",
+   "title": "die Stadt",
+   "meaning": "المدينة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Berlin ist eine große Stadt."
+  },
+  {
+   "key": "das-auto",
+   "title": "das Auto",
+   "meaning": "السيارة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Das Auto ist neu."
+  },
+  {
+   "key": "der-bahnhof",
+   "title": "der Bahnhof",
+   "meaning": "محطة القطار",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Der Bahnhof ist in der Nähe."
+  },
+  {
+   "key": "die-strasse",
+   "title": "die Straße",
+   "meaning": "الشارع",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Die Straße ist lang."
+  },
+  {
+   "key": "das-zimmer",
+   "title": "das Zimmer",
+   "meaning": "الغرفة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Mein Zimmer ist klein."
+  },
+  {
+   "key": "der-tisch",
+   "title": "der Tisch",
+   "meaning": "الطاولة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Das Buch liegt auf dem Tisch."
+  },
+  {
+   "key": "das-buch",
+   "title": "das Buch",
+   "meaning": "الكتاب",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Ich lese ein Buch."
+  },
+  {
+   "key": "die-uhr",
+   "title": "die Uhr",
+   "meaning": "الساعة",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Wie viel Uhr ist es?"
+  },
+  {
+   "key": "das-geld",
+   "title": "das Geld",
+   "meaning": "المال",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Ich habe kein Geld dabei."
+  },
+  {
+   "key": "der-name",
+   "title": "der Name",
+   "meaning": "الاسم",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Wie ist Ihr Name?"
+  },
+  {
+   "key": "heute",
+   "title": "heute",
+   "meaning": "اليوم (هذا اليوم)",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Heute ist Montag."
+  },
+  {
+   "key": "morgen",
+   "title": "morgen",
+   "meaning": "غداً",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Morgen habe ich Zeit."
+  },
+  {
+   "key": "gestern",
+   "title": "gestern",
+   "meaning": "أمس",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Gestern war ich im Kino."
+  },
+  {
+   "key": "gut",
+   "title": "gut",
+   "meaning": "جيد",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Das Essen ist gut."
+  },
+  {
+   "key": "gross",
+   "title": "groß",
+   "meaning": "كبير",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Der Baum ist groß."
+  },
+  {
+   "key": "klein",
+   "title": "klein",
+   "meaning": "صغير",
+   "language": "de",
+   "category": "German",
+   "tags": [
+    "A1"
+   ],
+   "example": "Die Katze ist klein."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+.shell { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-block-size: 100vh; }
+.sidebar { position: sticky; inset-block-start: 0; block-size: 100vh; background: var(--surface); border-inline-end: 1px solid var(--border); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.brand { font-weight: 700; font-size: 1.1rem; padding: var(--space-2) var(--space-3) var(--space-4); }
+.nav { display: flex; flex-direction: column; gap: var(--space-1); }
+.nav a { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; }
+.nav a:hover { background: var(--surface-2); }
+.nav a[aria-current="page"] { background: var(--primary); color: var(--primary-contrast); }
+.nav .ico { inline-size: 1.25rem; text-align: center; }
+.main { padding: var(--space-5); max-inline-size: 1100px; inline-size: 100%; margin-inline: auto; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-block-end: var(--space-4); }
+.grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+    .shell { grid-template-columns: 1fr; padding-block-end: calc(64px + env(safe-area-inset-bottom)); }
+    .sidebar { position: fixed; inset: auto 0 0 0; block-size: auto; z-index: 20; flex-direction: row; padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom)); border-inline-end: 0; border-block-start: 1px solid var(--border); }
+    .brand { display: none; }
+    .nav { flex-direction: row; inline-size: 100%; justify-content: space-between; }
+    .nav a { flex-direction: column; justify-content: center; gap: 0; padding: 0 var(--space-1); font-size: .68rem; min-inline-size: 44px; flex: 1; text-align: center; }
+    .main { padding: var(--space-4); }
+}
