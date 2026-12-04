@@ -34,12 +34,12 @@ const list = async dir => existsSync(dir)
 const required = [
     "AI/PROJECT.md", "AI/RULES.md", "AI/WORKFLOW.md", "AGENTS.md", "README.md", "CHANGELOG.md", "LICENSE",
     "docs/ARCHITECTURE.md", "docs/DEVELOPMENT.md", "docs/DEPLOYMENT.md", "docs/ROADMAP.md",
-    "src/js/main.js", "src/sass/app.scss", "src/manifest.webmanifest", "src/i18n/ar.json", "src/i18n/en.json",
+    "src/js/main.js", "src/sass/app.scss", "src/i18n/ar.json", "src/i18n/en.json",
     "src/js/foundation/i18n.js", "src/js/foundation/theme.js", "src/js/foundation/pwa.js", "src/js/foundation/sw.js",
     "scripts/build.mjs", "scripts/serve.mjs", "docker-compose.yml", "docker/nginx/default.conf", "package.json", "eslint.config.js"
 ];
 if (fullStack) required.push("app/bootstrap.php", "app/routes.php", "app/Core/Database.php", "app/Core/View.php", "public/index.php", "composer.json", "docker/php/Dockerfile");
-else required.push("src/index.html");
+else required.push("src/index.html", "src/manifest.webmanifest");
 for (const f of required) if (!existsSync(f)) fail(`missing ${f}`);
 
 const forbidden = ["resources", "api", "css", "js", "locales", "languages", "app/js", "webpack.config.js", "vite.config.ts", "vite.config.js",
