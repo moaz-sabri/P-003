@@ -1,0 +1,14 @@
+{
+  "standard": "2.0.0",
+  "id": "003",
+  "name": "knowledge-cards",
+  "title": "Knowledge Cards",
+  "type": "frontend",
+  "languages": ["ar", "en", "de"],
+  "build": {
+    "root": "dist",
+    "js": { "src/js/main.js": "app.js" },
+    "css": { "src/sass/app.scss": "app.css" },
+    "html": ["src/index.html"]
+  }
+}

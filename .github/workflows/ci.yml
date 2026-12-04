@@ -1,12 +1,22 @@
+# Managed by Foundation (kit/common/.github/workflows/ci.yml) — do not edit in the project.
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
 jobs:
-  test:
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+        with:
+          node-version: 22
+          cache: npm
       - run: npm ci
+      - run: npm run check
       - run: npm test
-      - run: node tools/build-sw.mjs && git diff --exit-code app/sw.js
+      - run: npm run build
+      - run: docker compose config --quiet
+

@@ -4,7 +4,7 @@
 
 A personal, **local-first** flashcard and knowledge app. Your cards live in your browser (IndexedDB), work fully offline, and never leave your device. No backend, no accounts, no tracking.
 
-**Static files only** — no Node, PHP, build step or running process is needed to host it. Upload the `app/` folder to any web host, or run it with Docker.
+**Static files once built** — no Node, PHP or running process is needed to host it. `npm run build` writes `dist/`; upload it to any web host, or run it with Docker.
 
 ## Features
 
@@ -19,12 +19,12 @@ A personal, **local-first** flashcard and knowledge app. Your cards live in your
 
 ## Quick start
 
-| Goal | Command |
-|---|---|
-| Run locally (dependency-free server) | `npm run dev` → http://127.0.0.1:8080 |
-| Run with Docker | `docker compose up -d --build` → http://localhost:8033 |
-| Shared hosting / Apache | upload the contents of `app/` (an `.htaccess` is included) |
-| Tests | `npm install && npm test` |
+| Goal | Command | Address |
+|---|---|---|
+| Develop | `npm install && npm run dev` | http://127.0.0.1:8003 |
+| Docker | `docker compose up -d` | http://127.0.0.1:8003 |
+| Deploy | `npm ci && npm run build` → upload `dist/` (an `.htaccess` is included) | any static host |
+| Check & test | `npm run check && npm test` | |
 
 Service Worker / install requires **HTTPS** (or `localhost`).
 
@@ -43,18 +43,20 @@ Service Worker / install requires **HTTPS** (or `localhost`).
 ## Project layout
 
 ```
-app/        the site root (served as-is)
-  js/core   pure logic: dates, text, search, stats, csv, router
-  js/storage  IndexedDB + repositories
-  js/services  business rules (cards, review, stats, backup, library)
-  js/ui, js/pages  DOM components and screens
-  js/i18n   ar / en / de
-  library/  offline public packs
-  sw.js     Service Worker (generated precache list)
-tests/      node:test + fake-indexeddb
-tools/      dev server, i18n check, Service Worker builder
-docker/     nginx config
-docs/       documentation
+src/
+  index.html, manifest.webmanifest
+  i18n/            ar.json · en.json · de.json (flat dotted keys)
+  sass/            tokens (light + dark), base, layout, components
+  js/
+    domain/        pure logic: dates, text, search, stats, csv, ids, errors
+    repositories/  IndexedDB + one repository per store
+    services/      business rules (cards, review, stats, backup, library)
+    ui/            DOM components, router; ui/pages = screens
+    foundation/    managed by Foundation: i18n, theme, pwa, sw
+public/            copied as-is: icons/, library/ (offline packs), .htaccess
+tests/             node:test + fake-indexeddb
+scripts/           managed build, dev server and checks
+docker/            nginx config (managed)
 ```
 
 ## License

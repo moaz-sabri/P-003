@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { freshRepos, makeLog } from "./helpers.mjs";
-import { createCardService } from "../app/js/services/cards.js";
-import { createCollectionService } from "../app/js/services/collections.js";
-import { filterCards } from "../app/js/core/search.js";
-import { DuplicateCardError, FieldValidationError } from "../app/js/core/errors.js";
+import { createCardService } from "../src/js/services/cards.js";
+import { createCollectionService } from "../src/js/services/collections.js";
+import { filterCards } from "../src/js/domain/search.js";
+import { DuplicateCardError, FieldValidationError } from "../src/js/domain/errors.js";
 
 async function setup() {
     const { repos } = await freshRepos();
@@ -30,7 +30,7 @@ test("duplicate detection ignores case/spacing, warns, never auto-merges, user c
 });
 
 test("tags, category, custom fields and collections saved together; edit keeps id", async () => {
-    const { cards, cols, repos } = await setup();
+    const { cards, cols } = await setup();
     const col = await cols.create({ name: "Business" });
     const c = await cards.create({ ...base, category: "Management", tags: ["a", "A", " b "], custom_fields: [{ label: "Grammar", value: "noun" }, { label: "", value: "" }], collectionIds: [col.id, "missing-id"] });
     const d = await cards.details(c.id);

@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { freshRepos } from "./helpers.mjs";
-import { createCardService } from "../app/js/services/cards.js";
-import { createCollectionService } from "../app/js/services/collections.js";
-import { createReviewService } from "../app/js/services/review.js";
-import { createStatsService } from "../app/js/services/stats.js";
-import { filterCards } from "../app/js/core/search.js";
-import { activitySeries, cardStats, weekStart, addDays } from "../app/js/core/stats.js";
+import { createCardService } from "../src/js/services/cards.js";
+import { createCollectionService } from "../src/js/services/collections.js";
+import { createReviewService } from "../src/js/services/review.js";
+import { createStatsService } from "../src/js/services/stats.js";
+import { filterCards } from "../src/js/domain/search.js";
+import { activitySeries, cardStats, weekStart, addDays } from "../src/js/domain/stats.js";
 
 async function setup(n = 3) {
     const { repos } = await freshRepos();

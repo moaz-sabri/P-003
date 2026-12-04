@@ -1,57 +1,43 @@
-# Rules for AI-assisted work on Knowledge Cards (P-003)
+<!-- Managed by Foundation (kit/common/AI/RULES.md) — identical in every project. Change it in Foundation only. -->
+# RULES — قواعد العمل (Foundation Standard v2)
 
-1. **No backend is being introduced.** This project is deliberately local-first
-   and static. Do not propose a PHP/Node API, a database server, or user
-   accounts unless the user explicitly asks for a new architecture — that
-   would be a different project, not a Foundation-compliance fix.
+المرجع الكامل: `MVP-Development-Foundation/STANDARD.md`. هذا الملف هو الخلاصة الملزمة.
 
-2. **Respect the dependency direction**: `pages/ui → services → repositories →
-   db → core`, one-way only. UI code never touches IndexedDB directly.
-   Services never touch the DOM. `core` imports nothing from other layers.
-   See `docs/ARCHITECTURE.md` for the full rationale.
+## 1. قبل أي تعديل
+1. اقرأ `AI/PROJECT.md` ثم `foundation.json`.
+2. افهم الطبقة التي ستعدّلها قبل أن تلمسها.
+3. لا تغيّر التقنيات المعتمدة، ولا تضف مكتبة — هذه قرارات عامة تُتخذ في Foundation (`decisions/`).
 
-3. **Never edit a released IndexedDB migration.** Schema changes bump
-   `SCHEMA_VERSION` in `js/storage/db.js` and add a new migration step —
-   existing migrations are immutable history.
+## 2. الملفات المُدارة — لا تُعدَّل هنا
+`AI/RULES.md`, `AI/WORKFLOW.md`, `AGENTS.md`, `.editorconfig`, `.gitattributes`, `.gitignore`,
+`eslint.config.js`, `scripts/build.mjs`, `scripts/serve.mjs`, `scripts/check.mjs`, `src/js/foundation/*`,
+`docker-compose.yml`, `docker/nginx/default.conf`, `.github/workflows/ci.yml`
+و(full-stack) `app/Core/*`, `docker/php/*`, `docker/mysql/my.cnf`.
+إن احتاج أحدها تغييراً: اقترح القرار في Foundation، ثم `node tools/sync.mjs` لكل المشاريع.
 
-4. **Preserve the `card_day = [card_id, local_date]` unique index.** It is
-   what enforces "once per day per card" at the data layer, not in UI logic.
-   Any review-flow change must keep this invariant intact.
+## 3. البنية
+- الواجهة: `src/js/` بطبقات `ui → services → repositories`، و`domain/` نقي بلا I/O.
+- محركات الألعاب/المحاكاة: `src/js/engine/`.
+- الأنماط: `src/sass/` فقط. الترجمة: `src/i18n/<lang>.json` فقط.
+- ملفات ثابتة: `public/`. الناتج: `dist/` أو `public/assets/` — لا تُعدَّل يدوياً ولا تُرفع.
+- (full-stack) `Route → Middleware → Controller → Service → Repository → Model`:
+  - لا منطق أعمال في Controller، لا استعلام في Service، الاستعلامات في Repository عبر Eloquent.
+  - `public/` هو Document Root الوحيد، و`public/index.php` نقطة الدخول الوحيدة.
+  - ردود JSON: `{ "ok": true, "data": … }` / `{ "ok": false, "error": { "code", "message" } }`.
 
-5. **Writes that touch more than one store go through `runTransaction`**
-   (all-or-nothing). Never split a multi-store write across separate
-   transactions.
+## 4. الكود
+- JavaScript ES modules فقط (لا TypeScript، لا IIFE globals جديدة).
+- PHP: `declare(strict_types=1);`، type declarations، PSR-4 (`App\` → `app/`)، PSR-12.
+- التسمية: ملفات JS/SCSS/Twig kebab-case، PHP classes PascalCase، مفاتيح التخزين `p{id}.{name}`.
+- لا نصوص واجهة داخل الكود: كل نص عبر `t("key")` ومفتاحه موجود في **كل** لغات `src/i18n/`.
+- الألوان عبر CSS variables — والوضع الداكن يعمل لكل عنصر جديد.
+- لا `innerHTML` لبيانات المستخدم بدون تهريب. لا أسرار في Git. Prepared statements / Eloquent دائماً.
 
-6. **Stats are pure functions derived from logs — never stored counters.**
-   Do not add a cached/denormalized stat field; compute it from
-   `review_logs` on read.
+## 5. بعد التنفيذ
+1. `npm run check` و `npm test` و `npm run build` — يجب أن تنجح كلها.
+2. حدّث `CHANGELOG.md` والتوثيق إن تغيّر سلوك أو بنية.
+3. **لا تدّعِ نجاح شيء لم تشغّله فعلاً.**
 
-7. **CSP is strict and already deployed identically in `docker/nginx/default.conf`
-   and `app/.htaccess`.** No inline `<script>`/`<style>`, no `eval`. Dynamic
-   styling goes through CSSOM (`element.style.setProperty`), never
-   `innerHTML` with interpolated data.
-
-8. **i18n keys are flat and dotted** (e.g. `review.undo.label`). Any new
-   user-facing string must be added to all three locale files (ar/en/de) —
-   `npm run check:i18n` enforces parity and will fail CI if one is missing.
-
-9. **Import/export data is parsed, never evaluated.** JSON/CSV input is
-   treated as untrusted data: whitelisted fields, size limits, and a
-   formula-injection guard on CSV export (per `SECURITY.md`).
-
-10. **Docker service naming follows Foundation's `{service}-{project_id}`
-    convention**: `web-003`, port `8033` (already within Foundation's 80xx
-    web range — do not reassign without checking for collisions with other
-    Foundation projects).
-
-11. **"Never declare success without running it."** For a code change,
-    `npm test` (covers `tests/*.test.mjs` + i18n parity) must be run and
-    shown green before calling the change done. For a Service Worker
-    change, `node tools/build-sw.mjs` must be re-run so the precache
-    manifest matches — CI checks this via `git diff --exit-code app/sw.js`.
-
-12. **No PHP/Composer/Eloquent artifacts belong in this repo.** If a future
-    task asks to "add Foundation's standard folders" literally
-    (`app/Controllers`, `database/migrations/*.sql`, etc.), stop and clarify
-    with the user first — those directories would be dead weight in a
-    static, backend-less architecture.
+## 6. Docker
+- `docker compose up -d` · `docker compose down` · `docker compose logs -f`
+- الخدمات `{service}-{id}`، المنفذ `8{id}`، phpMyAdmin `9{id}`.

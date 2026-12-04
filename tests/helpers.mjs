@@ -1,8 +1,8 @@
 import "fake-indexeddb/auto";
-import { openDatabase } from "../app/js/storage/db.js";
-import { createRepositories } from "../app/js/storage/index.js";
-import { newId } from "../app/js/core/id.js";
-import { nowIso } from "../app/js/core/dates.js";
+import { openDatabase } from "../src/js/repositories/db.js";
+import { createRepositories } from "../src/js/repositories/index.js";
+import { newId } from "../src/js/domain/id.js";
+import { nowIso } from "../src/js/domain/dates.js";
 
 export async function freshRepos() {
     const db = await openDatabase(`test-${newId()}`);

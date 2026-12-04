@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { freshRepos } from "./helpers.mjs";
-import { createCardService, cleanCardInput } from "../app/js/services/cards.js";
-import { createBackupService } from "../app/js/services/backup.js";
-import { createLibraryService, LocalLibrarySource, localized } from "../app/js/services/library.js";
+import { createCardService, cleanCardInput } from "../src/js/services/cards.js";
+import { createBackupService } from "../src/js/services/backup.js";
+import { createLibraryService, LocalLibrarySource, localized } from "../src/js/services/library.js";
 
-const baseUrl = pathToFileURL(fileURLToPath(new URL("../app/library/", import.meta.url)));
+const baseUrl = pathToFileURL(fileURLToPath(new URL("../public/library/", import.meta.url)));
 const fsFetch = async (href) => { try { const b = await readFile(fileURLToPath(href), "utf8"); return { ok: true, json: async () => JSON.parse(b) }; } catch { return { ok: false, status: 404 }; } };
 const source = (fetchFn = fsFetch) => new LocalLibrarySource({ baseUrl, fetchFn });
 

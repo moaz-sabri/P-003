@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { freshRepos, makeCard, makeCollection, makeLog } from "./helpers.mjs";
-import { DuplicateReviewError } from "../app/js/core/errors.js";
-import { localDate } from "../app/js/core/dates.js";
-import { normalizeText } from "../app/js/core/text.js";
+import { DuplicateReviewError } from "../src/js/domain/errors.js";
+import { localDate } from "../src/js/domain/dates.js";
+import { normalizeText } from "../src/js/domain/text.js";
 
 test("card: create, read, update, archive", async () => {
     const { repos } = await freshRepos();

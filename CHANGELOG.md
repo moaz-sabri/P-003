@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/).
 
+
+## [Unreleased]
+### Changed
+- Foundation Standard v2: `app/` → `src/` (source) + `public/` (icons, library, .htaccess) + `dist/` (build).
+- Layers renamed to the standard: `core/` → `domain/`, `storage/` → `repositories/`, `pages/` → `ui/pages/`.
+- Translations in `src/i18n/{ar,en,de}.json`; i18n, theme (`data-bs-theme`) and the service worker come from Foundation.
+- Unified build (esbuild + sass), managed dev server and checks; Docker `node-003` + `web-003` on 8003.
+- Removed `tools/`, `Dockerfile`, `jsconfig.json`.
+
+### Fixed
+- The library language filter used a missing translation key (`cards.language`).
 ## [1.0.0] — 2026-12-02
 First complete release (phases 1–7 of the product specification).
 

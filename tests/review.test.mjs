@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { freshRepos } from "./helpers.mjs";
-import { createCardService } from "../app/js/services/cards.js";
-import { createCollectionService } from "../app/js/services/collections.js";
-import { createReviewService } from "../app/js/services/review.js";
-import { DuplicateReviewError, InvalidReviewError, NothingToReviewError, SessionExpiredError } from "../app/js/core/errors.js";
+import { createCardService } from "../src/js/services/cards.js";
+import { createCollectionService } from "../src/js/services/collections.js";
+import { createReviewService } from "../src/js/services/review.js";
+import { DuplicateReviewError, InvalidReviewError, NothingToReviewError, SessionExpiredError } from "../src/js/domain/errors.js";
 
 async function setup(n = 4) {
     const { repos } = await freshRepos();

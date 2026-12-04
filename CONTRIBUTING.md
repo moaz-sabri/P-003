@@ -6,7 +6,7 @@ Thank you for helping! Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
 1. Open an issue first for anything non-trivial (check [docs/ROADMAP.md](docs/ROADMAP.md) for scope).
 2. Fork, branch from `main` (`feat/…`, `fix/…`, `docs/…`).
 3. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-4. Make the change **with tests**; run `npm test` and, if `app/` changed, `npm run build:sw`.
+4. Make the change **with tests**; run `npm run check && npm test`.
 5. Open a PR using the template. Keep PRs focused and small.
 
 ## Rules that are not negotiable

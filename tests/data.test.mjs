@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { freshRepos } from "./helpers.mjs";
-import { createCardService } from "../app/js/services/cards.js";
-import { createCollectionService } from "../app/js/services/collections.js";
-import { createReviewService } from "../app/js/services/review.js";
-import { createBackupService, ImportError } from "../app/js/services/backup.js";
-import { parseCsv, toCsv } from "../app/js/core/csv.js";
+import { createCardService } from "../src/js/services/cards.js";
+import { createCollectionService } from "../src/js/services/collections.js";
+import { createReviewService } from "../src/js/services/review.js";
+import { createBackupService, ImportError } from "../src/js/services/backup.js";
+import { parseCsv, toCsv } from "../src/js/domain/csv.js";
 
 async function world(name = "A") {
     const { repos } = await freshRepos();

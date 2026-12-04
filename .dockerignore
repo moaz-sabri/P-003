@@ -1,8 +1,0 @@
-node_modules
-.git
-.gitignore
-npm-debug.log*
-Dockerfile
-docker-compose*.yml
-tests
-tools
