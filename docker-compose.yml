@@ -1,8 +1,8 @@
 services:
-  web:
+  web-003:
     build: .
     restart: unless-stopped
-    container_name: knowledge-cards
+    container_name: web-003
     ports:
       - "${PORT:-8033}:8080"
     volumes:

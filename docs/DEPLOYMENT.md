@@ -13,7 +13,7 @@ Other servers (nginx, Caddy, S3/static hosts): see `docker/nginx/default.conf` f
 ## Docker
 ```bash
 docker compose up -d --build     # http://localhost:8033  (PORT env var changes it)
-docker compose logs -f web
+docker compose logs -f web-003
 docker compose down
 ```
 The image is `nginx-unprivileged` serving `app/` read-only, with `read_only` filesystem, dropped capabilities and a `/healthz` health-check. No volumes or databases are needed — user data lives in each user's browser.
