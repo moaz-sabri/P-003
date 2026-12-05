@@ -83,7 +83,7 @@ const kebab = /^[a-z0-9]+(?:[-.][a-z0-9]+)*$/;
 const stem = f => basename(f).replace(/^_/, "").replace(/\.(test\.)?[a-z0-9]+$/i, "");
 const ignoredNames = new Set(["README", "CHANGELOG", "LICENSE"]);
 for (const f of [...await list("src/js"), ...await list("src/sass"), ...await list("templates"), ...await list("tests"), ...await list("scripts")]) {
-    if (f.startsWith("tests/php/") || ignoredNames.has(stem(f))) continue;
+    if (f.startsWith("tests/php/") || ignoredNames.has(stem(f)) || basename(f) === ".gitkeep") continue;
     if (!kebab.test(stem(f))) fail(`file name must be kebab-case: ${f}`);
 }
 for (const f of await list("src/js")) {
