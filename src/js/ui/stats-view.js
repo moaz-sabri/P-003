@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t, getLocale } from "../i18n.js";
 import { card } from "./components.js";
 

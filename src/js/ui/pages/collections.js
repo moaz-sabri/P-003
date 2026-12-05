@@ -1,4 +1,4 @@
-import { h } from "../dom.js";
+import { h } from "../../foundation/ui/dom.js";
 import { t } from "../../i18n.js";
 import { button, card, emptyState, inputField, textareaField, selectField, controlOf, setFieldError, modal, confirmDialog, toast, badge, notifyDataChanged } from "../components.js";
 import { COLLECTION_COLORS, COLLECTION_ICONS } from "../../services/collections.js";
@@ -61,7 +61,7 @@ async function renderDetail(ctx, id) {
     const go = (msg) => { toast(msg); location.hash = "#/collections"; notifyDataChanged(); };
     return h("div", { class: "stack" },
         h("div", { class: "page-head" }, h("h1", {}, `${col.icon ?? ""} ${col.name}`),
-            h("div", { class: "row" },
+            h("div", { class: "inline-row" },
                 button({ label: t("collections.addCards"), variant: "primary", onClick: () => openAddCards(ctx, col) }),
                 button({ label: t("common.edit"), onClick: () => openCollectionForm(ctx, { collection: col }) }),
                 button({ label: `${t("data.export")} JSON`, onClick: () => exportData(ctx, "collection", { collectionId: id }) }),

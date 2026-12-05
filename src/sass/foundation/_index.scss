@@ -1,0 +1,11 @@
+// Managed by Foundation (kit/common/src/sass/foundation) — do not edit in the project.
+// The one design of every project: monochrome (white → black), glass surfaces, soft shadows,
+// Bootstrap 5.3 as the base. A project's src/sass/app.scss starts with:
+//   @import "foundation/index";
+// and then adds only what its own features need, using the tokens (var(--ink), var(--paper) …).
+@import "settings";
+@import "bootstrap";
+@import "tokens";
+@import "base";
+@import "shell";
+@import "components";

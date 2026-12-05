@@ -9,16 +9,19 @@
 3. لا تغيّر التقنيات المعتمدة، ولا تضف مكتبة — هذه قرارات عامة تُتخذ في Foundation (`decisions/`).
 
 ## 2. الملفات المُدارة — لا تُعدَّل هنا
-`AI/RULES.md`, `AI/WORKFLOW.md`, `AGENTS.md`, `.editorconfig`, `.gitattributes`, `.gitignore`,
-`eslint.config.js`, `scripts/build.mjs`, `scripts/serve.mjs`, `scripts/check.mjs`, `src/js/foundation/*`,
-`docker-compose.yml`, `docker/nginx/default.conf`, `.github/workflows/ci.yml`
+`AI/RULES.md`, `AI/WORKFLOW.md`, `AGENTS.md`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/DEPLOYMENT.md`,
+`.editorconfig`, `.gitattributes`, `.gitignore`, `eslint.config.js`, `scripts/*.mjs` (build, serve, check),
+`src/js/foundation/**`, `src/sass/foundation/*`, `docker-compose.yml`, `docker/nginx/default.conf`, `.github/*`
 و(full-stack) `app/Core/*`, `docker/php/*`, `docker/mysql/my.cnf`.
 إن احتاج أحدها تغييراً: اقترح القرار في Foundation، ثم `node tools/sync.mjs` لكل المشاريع.
 
 ## 3. البنية
 - الواجهة: `src/js/` بطبقات `ui → services → repositories`، و`domain/` نقي بلا I/O.
 - محركات الألعاب/المحاكاة: `src/js/engine/`.
-- الأنماط: `src/sass/` فقط. الترجمة: `src/i18n/<lang>.json` فقط.
+- **التصميم واحد لكل المشاريع**: `src/sass/app.scss` يبدأ بـ `@import "foundation/index";` ويستعمل المتغيرات فقط (`--ink`, `--paper`, `--muted`, `--line`, `--soft`). لا لوحات ألوان خاصة.
+- الواجهة تُبنى بمكوّنات `src/js/foundation/ui/` (`h`, `card`, `row`, `menu`, `toast` …) وهيكل `app-header` / `app-nav` / `page-head`.
+- الترجمة: `src/i18n/<lang>.json` فقط.
+- التوثيق بالأقسام الثابتة (STANDARD §14). لا ملفات قديمة ولا كود توافق — احذف فوراً.
 - ملفات ثابتة: `public/`. الناتج: `dist/` أو `public/assets/` — لا تُعدَّل يدوياً ولا تُرفع.
 - (full-stack) `Route → Middleware → Controller → Service → Repository → Model`:
   - لا منطق أعمال في Controller، لا استعلام في Service، الاستعلامات في Repository عبر Eloquent.

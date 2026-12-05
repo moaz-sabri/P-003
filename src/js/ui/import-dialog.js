@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t, setLocale, LOCALES } from "../i18n.js";
 import { button, modal, confirmDialog, toast, notifyDataChanged } from "./components.js";
 import { LIMITS } from "../services/package.js";

@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t } from "../i18n.js";
 import { button, inputField, textareaField, controlOf, setFieldError, modal, toast, notifyDataChanged, card as surface } from "./components.js";
 import { cardFront, cardBack } from "./card-view.js";
@@ -32,7 +32,7 @@ export async function openCardForm(ctx, { card = null, onSaved } = {}) {
     const addCustom = (label = "", value = "") => {
         const l = h("input", { class: "input", value: label, placeholder: t("cards.custom.label"), maxlength: 60, "aria-label": t("cards.custom.label") });
         const v = h("input", { class: "input", value: value, placeholder: t("cards.custom.value"), dir: "auto", "aria-label": t("cards.custom.value") });
-        const row = h("div", { class: "row row--fields" }, l, v, button({ label: "✕", variant: "ghost", onClick: () => row.remove() }));
+        const row = h("div", { class: "inline-row inline-row--fields" }, l, v, button({ label: "✕", variant: "ghost", onClick: () => row.remove() }));
         row.get = () => ({ label: l.value, value: v.value });
         customRows.append(row);
     };

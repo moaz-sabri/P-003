@@ -42,8 +42,7 @@ if (fullStack) required.push("app/bootstrap.php", "app/routes.php", "app/Core/Da
 else required.push("src/index.html", "src/manifest.webmanifest");
 for (const f of required) if (!existsSync(f)) fail(`missing ${f}`);
 
-const forbidden = ["resources", "api", "css", "js", "locales", "languages", "app/js", "webpack.config.js", "vite.config.ts", "vite.config.js",
-    "tsconfig.json", "server", "src/icons", "docs/DEPLOY.md", "ROADMAP.md", "src/style.css", "tools", "jsconfig.json"];
+const forbidden = ["src/icons", "src/style.css", "app/js"];
 if (!fullStack) forbidden.push("app", "composer.json");
 for (const f of forbidden) if (existsSync(f)) fail(`legacy path must be removed or moved: ${f}`);
 for (const f of await list("src")) if (/\.(ts|tsx)$/.test(f)) fail(`TypeScript is not part of the standard: ${f}`);
@@ -54,6 +53,30 @@ if (pkg.name !== `p-${project.id}-${project.name}`) fail(`package.json: name mus
 for (const dep of ["webpack", "vite", "typescript", "vitest", "jest", "express"]) {
     if (pkg.dependencies?.[dep] || pkg.devDependencies?.[dep]) fail(`package.json: "${dep}" is not part of the standard`);
 }
+
+// One shape for every project: nothing at the root, in docs/ or in .github/ beyond the standard set.
+const ROOT = new Set(["AI", "src", "public", "scripts", "tests", "docs", "docker", "dist", "node_modules", ".github", ".git",
+    "foundation.json", "package.json", "package-lock.json", "docker-compose.yml", "eslint.config.js", "AGENTS.md", "README.md",
+    "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE", ".editorconfig", ".gitattributes", ".gitignore", ".env", ".env.example",
+    "Claude outputs", "_to_delete"]);
+if (fullStack) for (const f of ["app", "bin", "templates", "database", "storage", "vendor", "composer.json", "composer.lock"]) ROOT.add(f);
+for (const f of await readdir(".")) if (!ROOT.has(f)) fail(`not part of the standard layout (move or delete): ${f}`);
+const DOCS = new Set(["ARCHITECTURE.md", "DEVELOPMENT.md", "DEPLOYMENT.md", "ROADMAP.md", "USER_GUIDE.md"]);
+for (const f of existsSync("docs") ? await readdir("docs") : []) if (!DOCS.has(f)) fail(`docs/${f}: the standard docs are ${[...DOCS].join(", ")} — merge it into one of them`);
+for (const f of await list(".github")) if (![".github/workflows/ci.yml", ".github/pull_request_template.md"].includes(f)) fail(`not part of the standard layout: ${f}`);
+const SECTIONS = {
+    "README.md": ["## ما هو", "## التشغيل", "## البنية", "## التوثيق", "## الترخيص"],
+    "docs/ARCHITECTURE.md": ["## الطبقات", "## البيانات"],
+    "docs/DEVELOPMENT.md": ["## الأوامر", "## أين أضيف"],
+    "docs/ROADMAP.md": ["## التالي"]
+};
+for (const [file, heads] of Object.entries(SECTIONS)) {
+    if (!existsSync(file)) continue;
+    const text = await readFile(file, "utf8");
+    for (const head of heads) if (!text.split("\n").includes(head)) fail(`${file}: missing section "${head}"`);
+}
+for (const f of ["src/sass/foundation/_index.scss", "src/js/foundation/ui/dom.js"]) if (!existsSync(f)) fail(`missing ${f}`);
+if (!(await readFile("src/sass/app.scss", "utf8").catch(() => "")).includes('@import "foundation/index"')) fail('src/sass/app.scss must start with @import "foundation/index" (the shared design)');
 
 // 3. Naming.
 const kebab = /^[a-z0-9]+(?:[-.][a-z0-9]+)*$/;
@@ -71,6 +94,14 @@ if (fullStack) {
         if (extname(f) === ".php" && !f.startsWith("app/Config/") && !["bootstrap", "routes", "helpers"].includes(stem(f)) && !/^[A-Z][A-Za-z0-9]*$/.test(stem(f))) {
             fail(`PHP class file must be PascalCase: ${f}`);
         }
+    }
+}
+
+// Every relative import points at a file that exists.
+for (const f of [...await list("src/js"), ...await list("tests")].filter(f => /\.m?js$/.test(f))) {
+    const text = await readFile(f, "utf8");
+    for (const [, spec] of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["'](\.{1,2}\/[^"']+)["']/g)) {
+        if (!existsSync(join(f, "..", spec))) fail(`${f}: import "${spec}" does not exist`);
     }
 }
 

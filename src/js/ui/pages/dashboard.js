@@ -1,4 +1,4 @@
-import { h } from "../dom.js";
+import { h } from "../../foundation/ui/dom.js";
 import { t } from "../../i18n.js";
 import { button, card, emptyState } from "../components.js";
 import { statTile, fmtDate } from "../stats-view.js";
@@ -11,7 +11,7 @@ export async function renderDashboard(ctx) {
         : h("p", { class: "muted" }, t("dashboard.noActivity"));
     return h("div", { class: "stack" },
         h("div", { class: "page-head" }, h("h1", {}, t("nav.dashboard")),
-            h("div", { class: "row" }, button({ label: t("dashboard.startReview"), variant: "primary", onClick: go("#/review") }), button({ label: t("dashboard.addCard"), onClick: ctx.quickAdd }))),
+            h("div", { class: "inline-row" }, button({ label: t("dashboard.startReview"), variant: "primary", onClick: go("#/review") }), button({ label: t("dashboard.addCard"), onClick: ctx.quickAdd }))),
         d.totalCards === 0
             ? card(emptyState({ title: t("dashboard.emptyTitle"), text: t("dashboard.emptyText") }))
             : [
@@ -19,7 +19,7 @@ export async function renderDashboard(ctx) {
                     statTile(d.reviewedToday, t("dashboard.reviewedToday")), statTile(d.remaining, t("dashboard.remaining"))),
                 card(h("div", { class: "stack" }, h("div", { class: "page-head" }, h("h2", {}, t("dashboard.progress")), h("strong", {}, `${d.percent}%`)),
                     h("div", { class: "progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": d.percent }, h("div", { class: "progress__bar", style: { width: `${d.percent}%` } })),
-                    h("div", { class: "row" }, h("span", { class: "badge badge--success" }, `${t("review.know")}: ${d.know}`), h("span", { class: "badge badge--danger" }, `${t("review.dontKnow")}: ${d.dontKnow}`)))),
+                    h("div", { class: "inline-row" }, h("span", { class: "badge badge--success" }, `${t("review.know")}: ${d.know}`), h("span", { class: "badge badge--danger" }, `${t("review.dontKnow")}: ${d.dontKnow}`)))),
                 h("div", { class: "grid grid--wide" },
                     card(h("h2", {}, t("dashboard.lastActivity")), last),
                     card(h("h2", {}, t("dashboard.mostActive")), d.topCollections.length

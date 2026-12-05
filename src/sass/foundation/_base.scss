@@ -1,0 +1,15 @@
+// Managed by Foundation — page, type, focus, motion.
+body { min-height: 100vh; background: var(--page) fixed; }
+.container { max-width: 960px; }
+.min-w-0 { min-width: 0; }
+h1.h4 { font-weight: 800; letter-spacing: -.02em; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[dir="ltr"] .item [dir="auto"] { text-align: left; }
+
+%glass { background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+
+@keyframes drop { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+kbd { background: var(--soft); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }

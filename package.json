@@ -16,6 +16,7 @@
     "check": "node scripts/check.mjs"
   },
   "devDependencies": {
+    "bootstrap": "^5.3.3",
     "esbuild": "^0.25.0",
     "eslint": "^9.17.0",
     "fake-indexeddb": "^6.0.0",

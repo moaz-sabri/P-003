@@ -1,4 +1,4 @@
-import { h } from "../dom.js";
+import { h } from "../../foundation/ui/dom.js";
 import { t, LOCALES, getLocale, setLocale } from "../../i18n.js";
 import { card, selectField, toast, button, badge, notifyDataChanged } from "../components.js";
 import { applyTheme } from "../../theme.js";
@@ -39,7 +39,7 @@ export async function renderSettings(ctx) {
             kv(t("data.size"), fmtBytes(info.usage)), kv(t("data.storage"), info.persisted == null ? t("data.unknown") : badge(info.persisted ? t("data.persistent") : t("data.notPersistent"), info.persisted ? "success" : undefined))),
             persist && h("div", {}, persist)),
         card(h("h2", {}, t("data.export")), h("div", { class: "stack" },
-            h("div", { class: "row" }, button({ label: t("data.backupNow"), variant: "primary", onClick: async () => { if (await exportData(ctx, "backup")) notifyDataChanged(); } }),
+            h("div", { class: "inline-row" }, button({ label: t("data.backupNow"), variant: "primary", onClick: async () => { if (await exportData(ctx, "backup")) notifyDataChanged(); } }),
                 button({ label: t("data.exportCardsJson"), onClick: () => exportData(ctx, "cards") }), button({ label: t("data.exportCardsCsv"), onClick: () => exportData(ctx, "cards", { format: "csv" }) }),
                 button({ label: t("data.exportCollections"), onClick: () => exportData(ctx, "collections") })),
             h("p", { class: "muted" }, t("data.csvNote")))),

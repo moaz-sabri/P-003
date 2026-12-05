@@ -1,4 +1,4 @@
-import { h } from "../dom.js";
+import { h } from "../../foundation/ui/dom.js";
 import { t } from "../../i18n.js";
 import { button, card, emptyState, loading, toast } from "../components.js";
 import { cardFront, cardBack } from "../card-view.js";
@@ -107,7 +107,7 @@ export async function renderReview(ctx) {
         show(
             h("div", { class: "page-head" }, h("strong", {}, t("review.position", { n: st.position, total: st.total })), h("span", { class: "muted" }, t("review.remaining", { count: st.remaining }))),
             bar, h("div", { class: "reviewcard" }, face), main,
-            h("div", { class: "row" },
+            h("div", { class: "inline-row" },
                 button({ label: t("review.undo"), variant: "ghost", disabled: !st.canUndo, onClick: undo }),
                 button({ label: t("review.details"), variant: "ghost", onClick: () => openCardDetails(ctx, c.id) }),
                 button({ label: paused ? t("review.continue") : t("review.pause"), variant: "ghost", onClick: togglePause }),
@@ -125,7 +125,7 @@ export async function renderReview(ctx) {
         show(h("h1", {}, t("review.done.title")), h("p", {}, t("review.done.text")),
             h("div", { class: "grid" }, stat(sum.total, t("review.done.total")), stat(sum.know, t("review.know")), stat(sum.dontKnow, t("review.dontKnow")),
                 stat(sum.successRate == null ? "—" : `${Math.round(sum.successRate)}%`, t("review.done.rate")), stat(fmtDuration(sum.durationSeconds), t("review.done.time"))),
-            h("div", { class: "row" },
+            h("div", { class: "inline-row" },
                 button({ label: t("review.done.back"), variant: "primary", onClick: () => { ui.doneSessionId = null; location.hash = "#/dashboard"; } }),
                 button({ label: t("review.undo"), disabled: !st.canUndo, onClick: () => actions.undo() }),
                 more && button({ label: t("review.done.more"), onClick: () => { ui.doneSessionId = null; paint(); } })));

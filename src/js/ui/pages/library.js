@@ -1,4 +1,4 @@
-import { h } from "../dom.js";
+import { h } from "../../foundation/ui/dom.js";
 import { t, getLocale } from "../../i18n.js";
 import { button, card, badge, emptyState, searchField, selectField, controlOf, modal, toast, notifyDataChanged } from "../components.js";
 import { createLibraryService, localized } from "../../services/library.js";
@@ -54,7 +54,7 @@ export async function renderLibrary(ctx) {
         list.replaceChildren(...(rows.length ? rows.map((p) => card(h("div", { class: "stack" },
             h("h3", { dir: "auto" }, localized(p.name, locale)),
             h("p", { class: "muted", dir: "auto" }, localized(p.description, locale)),
-            h("div", { class: "row" }, badge(p.category), badge(p.language), badge(t("library.count", { n: p.count })),
+            h("div", { class: "inline-row" }, badge(p.category), badge(p.language), badge(t("library.count", { n: p.count })),
                 p.imported && badge(t("library.imported"), "ok"), p.updateAvailable && badge(t("library.update"), "warn")),
             button({ label: p.imported ? (p.updateAvailable ? t("library.update") : t("library.addMore")) : t("library.view"), variant: "primary",
                 onClick: () => openImport(ctx, p).catch((e) => { console.error(e); toast(t("library.error.load"), "error"); }) })))) : [emptyState({ title: t("library.empty") })]));
@@ -64,5 +64,5 @@ export async function renderLibrary(ctx) {
     return h("div", { class: "stack" }, h("div", { class: "page-head" }, h("h1", {}, t("nav.library"))),
         h("p", { class: "muted" }, t("library.intro")),
         errors.length > 0 && card(h("p", {}, t("library.error.load"))),
-        h("div", { class: "row" }, q, lang, cat), list);
+        h("div", { class: "inline-row" }, q, lang, cat), list);
 }

@@ -1,6 +1,6 @@
 import { StorageError } from "../domain/errors.js";
 
-export const DB_NAME = "knowledge-cards";
+export const DB_NAME = "p003";
 export const SCHEMA_VERSION = 1;
 export const STORE_NAMES = ["cards", "collections", "collection_cards", "categories", "tags", "card_tags", "review_sessions", "review_logs", "settings"];
 

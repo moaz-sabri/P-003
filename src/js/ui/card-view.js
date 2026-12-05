@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t } from "../i18n.js";
 
 /** Front/back as the review screen shows them (used by the form preview and details). */

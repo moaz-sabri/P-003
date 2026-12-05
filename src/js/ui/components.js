@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t } from "../i18n.js";
 
 export const button = ({ label, variant = "default", type = "button", onClick, disabled } = {}) =>
@@ -23,7 +23,7 @@ export const emptyState = ({ title, text, action }) => h("div", { class: "empty"
 export const loading = () => h("div", { class: "spinner", role: "status", "aria-label": t("common.loading") });
 
 export function modal({ title, body, actions = [] }) {
-    const dialog = h("dialog", { class: "modal", "aria-labelledby": "modal-title" },
+    const dialog = h("dialog", { class: "modal app-dialog", "aria-labelledby": "modal-title" },
         h("h2", { id: "modal-title" }, title), body, h("div", { class: "modal__actions" }, actions));
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);

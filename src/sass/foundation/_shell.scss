@@ -1,0 +1,44 @@
+// Managed by Foundation — the app shell every project uses:
+//   <header class="app-header"> .brand + <nav class="app-nav nav nav-pills"> + .round-link buttons
+//   <main class="container py-3"> .page-head (h1 + .tip + .page-actions) …
+// On phones the nav becomes a floating bar at the bottom with icons (.icon inside .nav-link).
+.app-header { @extend %glass; position: sticky; top: 0; z-index: 10; border-width: 0 0 1px; }
+.brand { font-weight: 900; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; }
+.nav-link { white-space: nowrap; color: var(--muted); border-radius: var(--radius-pill); transition: background .15s, color .15s;
+    &:hover { color: var(--ink); background: var(--soft); }
+}
+.nav-pills .nav-link.active { background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
+.app-nav .icon { display: none; }
+
+.round-link { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%;
+    background: var(--soft); color: inherit; font-weight: 800; text-decoration: none;
+    &.active { background: var(--ink); color: var(--paper); }
+    .icon { width: 1.2rem; height: 1.2rem; }
+    & + & { margin-inline-start: -.5rem; }
+}
+
+// Title, its "?" and the page actions share one line.
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; min-height: 2.5rem;
+    h1 { margin: 0; white-space: nowrap; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+}
+.page-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-inline-start: auto;
+    .btn { white-space: nowrap; min-height: 2.4rem; padding-inline: .9rem; }
+}
+@media (max-width: 400px) {
+    .page-head { gap: .35rem; h1 { font-size: 1.15rem; } }
+    .page-actions { gap: .25rem; .btn { padding-inline: .55rem; font-size: .78rem; } }
+}
+
+@media (max-width: 767.98px) {
+    body { padding-bottom: 5.5rem; }
+    // No filter on the header here: it would trap the fixed bottom bar inside it.
+    .app-header { position: static; background: transparent; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .app-nav { position: fixed; z-index: 10; inset-inline: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom));
+        justify-content: space-between; padding: .35rem; border: 1px solid var(--line); border-radius: var(--radius-pill);
+        background: var(--glass-strong); box-shadow: var(--shadow-lg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+        .nav-link { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; padding: .4rem 0; font-size: .65rem; line-height: 1.3; }
+        .icon { display: block; width: 1.25rem; height: 1.25rem; }
+    }
+    .app-toast { bottom: 5.5rem; }
+    .app-dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 1.5rem 1.5rem 0 0; }
+}

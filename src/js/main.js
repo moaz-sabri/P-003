@@ -5,7 +5,7 @@ import { applyTheme } from "./theme.js";
 import { startRouter } from "./ui/router.js";
 import { createShell, SECTIONS } from "./ui/shell.js";
 import { loading, toast, emptyState } from "./ui/components.js";
-import { h, clear } from "./ui/dom.js";
+import { h, clear } from "./foundation/ui/dom.js";
 import { renderDashboard } from "./ui/pages/dashboard.js";
 import { renderSettings } from "./ui/pages/settings.js";
 import { setupPwa } from "./ui/pwa.js";

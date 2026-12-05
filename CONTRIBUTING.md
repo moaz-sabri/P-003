@@ -1,26 +1,9 @@
-# Contributing
+<!-- Managed by Foundation — identical in every project. -->
+# المساهمة — Knowledge Cards
 
-Thank you for helping! Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Workflow
-1. Open an issue first for anything non-trivial (check [docs/ROADMAP.md](docs/ROADMAP.md) for scope).
-2. Fork, branch from `main` (`feat/…`, `fix/…`, `docs/…`).
-3. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-4. Make the change **with tests**; run `npm run check && npm test`.
-5. Open a PR using the template. Keep PRs focused and small.
-
-## Rules that are not negotiable
-- No server dependency, no runtime build step, no third-party network calls.
-- Never weaken the CSP; no inline script/style; no `innerHTML` with data.
-- Data safety: compound writes are transactional; the once-per-day rule stays enforced in the data layer.
-- UI strings in **ar, en and de** together.
-- Do not commit generated user data or secrets.
-
-## Commit messages
-Imperative, concise subject (`Fix undo after midnight`), body explaining *why*. Reference issues (`Fixes #12`).
-
-## Contributing library content
-Only original or properly licensed content. Follow the pack rules in the development guide.
-
-## Reporting security issues
-See [SECURITY.md](SECURITY.md) — do not file public issues for vulnerabilities.
+1. اقرأ `AI/RULES.md` و`docs/ARCHITECTURE.md`.
+2. فرع من `main`: `feat/…` · `fix/…` · `docs/…`.
+3. نفّذ التغيير مع اختبار، وكل نص جديد في كل ملفات `src/i18n/`.
+4. قبل الـ Commit: `npm run check && npm test && npm run build`.
+5. Commit بصيغة Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`) وحدّث `CHANGELOG.md`.
+6. الملفات المُدارة (انظر `AI/RULES.md`) تتغير في Foundation فقط.

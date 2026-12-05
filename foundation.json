@@ -1,14 +1,38 @@
 {
-  "standard": "2.0.0",
+  "standard": "2.1.0",
   "id": "003",
   "name": "knowledge-cards",
   "title": "Knowledge Cards",
   "type": "frontend",
-  "languages": ["ar", "en", "de"],
+  "tagline": "بطاقات معرفة شخصية: احفظ، راجع يومياً، وتعلّم — على جهازك.",
+  "description": "تطبيق بطاقات معرفة محلي (PWA): بطاقات ومجموعات ومراجعة يومية وإحصائيات ومكتبة حزم جاهزة، مع استيراد وتصدير. كل البيانات في المتصفح (IndexedDB).",
+  "features": [
+    "بطاقات بمعنى ومثال ولغة ووسوم، مع كشف التكرار",
+    "مجموعات حرة (البطاقة في أكثر من مجموعة)",
+    "مراجعة يومية: كل بطاقة مرة في اليوم، «أعرف / لا أعرف»",
+    "إحصائيات من سجل المراجعة: نشاط، نسبة نجاح، سلاسل",
+    "مكتبة عامة: 14 حزمة جاهزة دون إنترنت",
+    "استيراد وتصدير JSON و CSV بمعاملة واحدة"
+  ],
+  "addons": [],
+  "languages": [
+    "ar",
+    "en",
+    "de"
+  ],
+  "docs": {
+    "userGuide": true
+  },
   "build": {
     "root": "dist",
-    "js": { "src/js/main.js": "app.js" },
-    "css": { "src/sass/app.scss": "app.css" },
-    "html": ["src/index.html"]
+    "js": {
+      "src/js/main.js": "app.js"
+    },
+    "css": {
+      "src/sass/app.scss": "app.css"
+    },
+    "html": [
+      "src/index.html"
+    ]
   }
 }

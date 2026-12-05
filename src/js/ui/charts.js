@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t } from "../i18n.js";
 
 /** Bar chart from buckets [{key,total,know}]. Heights go through CSSOM (strict CSP); each bar has a text label for screen readers. */

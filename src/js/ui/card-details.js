@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t } from "../i18n.js";
 import { button, badge, modal, confirmDialog, toast, notifyDataChanged } from "./components.js";
 import { cardFront, cardBack } from "./card-view.js";
@@ -23,8 +23,8 @@ export async function openCardDetails(ctx, cardId) {
         title: t("cards.details"),
         body: h("div", { class: "stack" },
             cardFront(card, d.category?.name), h("hr"), cardBack(card),
-            d.tags.length > 0 && h("div", { class: "row" }, d.tags.map((x) => badge(x.name))),
-            d.collections.length > 0 && h("div", { class: "row" }, d.collections.map((c) => badge(`${c.icon ?? ""} ${c.name}`))),
+            d.tags.length > 0 && h("div", { class: "inline-row" }, d.tags.map((x) => badge(x.name))),
+            d.collections.length > 0 && h("div", { class: "inline-row" }, d.collections.map((c) => badge(`${c.icon ?? ""} ${c.name}`))),
             card.archived_at && badge(t("collections.archivedBadge")),
             h("h3", {}, t("nav.statistics")), cardStatsView(cardStats),
             h("h3", {}, t("cards.reviewHistory")), history),
