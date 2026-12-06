@@ -25,9 +25,11 @@ const store = () => { try { return globalThis.localStorage ?? null; } catch { re
  */
 export function createI18n({ messages, defaultLang = "ar", fallback = "en", storageKey = null, meta = {} }) {
     const languages = Object.keys(messages);
+    // Own keys only: "constructor" or "toString" are not languages.
+    const known = code => Object.hasOwn(messages, code);
     const info = code => ({ name: code, dir: "ltr", locale: code, ...META[code], ...meta[code] });
     const listeners = new Set();
-    let lang = defaultLang in messages ? defaultLang : languages[0];
+    let lang = known(defaultLang) ? defaultLang : languages[0];
 
     const t = (key, params) => {
         let text = messages[lang]?.[key] ?? messages[fallback]?.[key] ?? key;
@@ -41,12 +43,12 @@ export function createI18n({ messages, defaultLang = "ar", fallback = "en", stor
     /** Saved choice → browser languages → default. */
     const detect = (list = globalThis.navigator?.languages ?? []) => {
         const saved = storageKey ? store()?.getItem(storageKey) : null;
-        if (saved && saved in messages) return saved;
+        if (saved && known(saved)) return saved;
         for (const l of list) {
             const code = String(l).slice(0, 2).toLowerCase();
-            if (code in messages) return code;
+            if (known(code)) return code;
         }
-        return defaultLang in messages ? defaultLang : languages[0];
+        return known(defaultLang) ? defaultLang : languages[0];
     };
 
     /** Sets <html lang dir> and swaps <link id="app-css"> between app.css and app.rtl.css (keeping ?v=). */
@@ -75,7 +77,7 @@ export function createI18n({ messages, defaultLang = "ar", fallback = "en", stor
     };
 
     const setLang = code => {
-        const next = code in messages ? code : (defaultLang in messages ? defaultLang : languages[0]);
+        const next = known(code) ? code : (known(defaultLang) ? defaultLang : languages[0]);
         const changed = next !== lang;
         lang = next;
         if (storageKey) store()?.setItem(storageKey, lang);

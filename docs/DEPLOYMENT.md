@@ -17,6 +17,8 @@ docker compose down
 ```
 
 ## استضافة ثابتة
+للرفع كملف واحد: `npm run package` ← `release/knowledge-cards-<الوقت>.zip` (محتويات `dist/`).
+
 ```bash
 npm ci && npm run check && npm test && npm run build
 ```

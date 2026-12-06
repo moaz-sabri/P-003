@@ -1,6 +1,7 @@
 # Managed by Foundation — extra entries go in foundation.json "gitignore".
 node_modules/
 dist/
+release/
 .env
 _to_delete/
 .env.local

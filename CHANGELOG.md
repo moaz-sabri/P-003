@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 
 ## [Unreleased]
+- Foundation Standard 2.2.0: `npm run package` يبني زيب النشر.
 ### Changed
 - Foundation Standard v2: `app/` → `src/` (source) + `public/` (icons, library, .htaccess) + `dist/` (build).
 - Layers renamed to the standard: `core/` → `domain/`, `storage/` → `repositories/`, `pages/` → `ui/pages/`.
