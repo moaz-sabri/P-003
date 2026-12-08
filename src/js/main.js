@@ -20,6 +20,7 @@ import { renderCollections } from "./ui/pages/collections.js";
 import { openCardForm } from "./ui/card-form.js";
 import { createCardService } from "./services/cards.js";
 import { createCollectionService } from "./services/collections.js";
+import { startAccount } from "./ui/account.js";
 
 const pages = {
     dashboard: renderDashboard,
@@ -34,9 +35,10 @@ const pages = {
 async function boot() {
     const app = document.getElementById("app");
     setLocale(detectLocale());
-    let repos;
+    let repos, db;
     try {
-        repos = createRepositories(await openDatabase());
+        db = await openDatabase();
+        repos = createRepositories(db);
         const [theme, locale] = await Promise.all([repos.settings.get("theme", "system"), repos.settings.get("locale", null)]);
         applyTheme(theme);
         if (locale && locale in LOCALES) setLocale(locale);
@@ -49,6 +51,7 @@ async function boot() {
     const services = { cards: createCardService(repos), collections: createCollectionService(repos), review: createReviewService(repos), stats: createStatsService(repos), backup: createBackupService(repos) };
     const ctx = { repos, services, params: [] };
     ctx.quickAdd = () => openCardForm(ctx);
+    startAccount(ctx, db);
     const shell = createShell({ onQuickAdd: ctx.quickAdd });
     clear(app).append(shell.root);
     let route = { name: "dashboard", params: [] };

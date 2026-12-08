@@ -9,7 +9,7 @@
 [English](USER_GUIDE.md) · العربية
 
 #### 1. الفكرة
-بطاقات المعرفة تطبيق شخصي يساعدك على حفظ ما تتعلمه ومراجعته يومياً. **كل بياناتك تبقى في متصفحك** على هذا الجهاز: لا حساب ولا إنترنت ولا مزامنة. لذلك خذ **نسخة احتياطية** بانتظام (القسم 8).
+بطاقات المعرفة تطبيق شخصي يساعدك على حفظ ما تتعلمه ومراجعته يومياً. **بياناتك في متصفحك** على هذا الجهاز، ولا يلزم حساب ولا إنترنت. خذ **نسخة احتياطية** بانتظام (القسم 8). اختيارياً: سجّل الدخول عبر TAM من الإعدادات ← «الحساب والمزامنة» لتتزامن بياناتك بين أجهزتك؛ الخروج يُبقي البيانات على الجهاز.
 
 #### 2. البدء
 1. افتح التطبيق، وستجد القائمة: الرئيسية، المراجعة اليومية، المجموعات، كل البطاقات، المكتبة، الإحصائيات، الإعدادات (على الهاتف في الشريط السفلي).
@@ -93,7 +93,7 @@
 English · [العربية](USER_GUIDE.ar.md)
 
 #### 1. What it is
-Knowledge Cards helps you memorise and review what you learn. **All data stays in your browser on this device** — no account, no internet, no sync. Make **backups** regularly (section 8).
+Knowledge Cards helps you memorise and review what you learn. **Your data lives in your browser on this device**; no account or internet needed. Make **backups** regularly (section 8). Optionally, sign in through TAM in Settings → “Account and sync” to sync between your devices; signing out keeps the data.
 
 #### 2. Getting started
 1. Navigation: Dashboard, Daily Review, Collections, All Cards, Library, Statistics, Settings (bottom bar on phones).
@@ -175,7 +175,7 @@ Over HTTPS you can **install** the app from the browser menu. After the first lo
 
 العربية · [English](README.md)
 
-تطبيق شخصي **محلي أولاً (Local-First)** لإدارة المعرفة بالبطاقات. بياناتك تُحفظ في متصفحك (IndexedDB) وتعمل دون اتصال ولا تغادر جهازك. لا خادم، ولا حسابات، ولا تتبّع.
+تطبيق شخصي **محلي أولاً (Local-First)** لإدارة المعرفة بالبطاقات. بياناتك تُحفظ في متصفحك (IndexedDB) وتعمل دون اتصال، ولا تغادر جهازك إلا إن سجّلت الدخول للمزامنة (اختياري). لا تتبّع.
 
 **ملفات ثابتة بعد البناء**: لا Node ولا PHP ولا عملية تشغيل على الاستضافة. `npm run build` يكتب `dist/`؛ ارفعه على أي استضافة، أو شغّله بـ Docker.
 

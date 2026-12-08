@@ -1,0 +1,2 @@
+{% extends 'layouts/base.twig' %}
+{% block body %}<div class="py-4 text-center"><h1>{{ status }}</h1><p>{{ t('error.' ~ code) }}</p><a href="{{ url('/') }}">{{ t('app.title') }}</a></div>{% endblock %}

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Personal local-first flashcard and knowledge app (static PWA)",
+  "description": "Personal local-first flashcard and knowledge app (PWA) with an optional TAM account to sync devices",
   "license": "MIT",
   "engines": {
     "node": ">=22"

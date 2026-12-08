@@ -1,4 +1,4 @@
-import { newId } from "../domain/id.js";
+import { newId, logId } from "../domain/id.js";
 import { localDate, currentTimezone } from "../domain/dates.js";
 import { InvalidReviewError, NotFoundError, NothingToReviewError, SessionExpiredError } from "../domain/errors.js";
 
@@ -89,7 +89,7 @@ export function createReviewService(repos, { now = () => new Date(), random = Ma
             if (!card || card.archived_at) throw new InvalidReviewError("Card is not reviewable in this session");
             const seq = (await repos.reviews.listLogsBySession(sessionId)).length;
             await repos.reviews.addLog({
-                id: newId(), card_id: cardId, session_id: sessionId, reviewed_at: now().toISOString(), local_date: today(), timezone: timezone(),
+                id: logId(cardId, today()), card_id: cardId, session_id: sessionId, reviewed_at: now().toISOString(), local_date: today(), timezone: timezone(),
                 result, duration_seconds: Math.min(MAX_CARD_SECONDS, Math.max(0, Math.round(Number(durationSeconds) || 0))), seq
             });
             return state(sessionId);

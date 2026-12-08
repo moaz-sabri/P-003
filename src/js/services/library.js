@@ -1,4 +1,4 @@
-import { newId } from "../domain/id.js";
+import { stableId } from "../domain/id.js";
 import { normalizeText } from "../domain/text.js";
 import { AppError } from "../domain/errors.js";
 import { cleanCardInput, buildNewCard } from "./cards.js";
@@ -102,11 +102,11 @@ export function createLibraryService(repos, { sources = [new LocalLibrarySource(
                 if (have.has(sid)) { r.alreadyImported++; continue; }
                 if (duplicates === "skip" && findDup(idx, normalizeText(input.title), input.language)) { r.skipped++; continue; }
                 if (!col) {
-                    col = { id: newId(), name: localized(pack.name, locale).slice(0, 80), description: localized(pack.description, locale).slice(0, 1000), color: null, icon: null,
+                    col = { id: stableId("lc", pack.ref), name: localized(pack.name, locale).slice(0, 80), description: localized(pack.description, locale).slice(0, 1000), color: null, icon: null,
                         source_type: "library", source_id: pack.ref, source_version: pack.version, created_at: t, updated_at: t, archived_at: null };
                     await db.add("collections", col); r.createdCollection = true;
                 }
-                const rec = { ...buildNewCard(input, t), source_type: "library", source_id: sid, source_version: pack.version };
+                const rec = { ...buildNewCard(input, t), id: stableId("l", sid), source_type: "library", source_id: sid, source_version: pack.version };
                 if (input.category) rec.category_id = (await cats.ensure(input.category)).id;
                 await db.add("cards", rec);
                 for (const name of input.tags) await db.put("card_tags", { card_id: rec.id, tag_id: (await tags.ensure(name)).id });

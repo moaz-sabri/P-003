@@ -59,7 +59,8 @@ const ROOT = new Set(["AI", "src", "public", "scripts", "tests", "docs", "docker
     "foundation.json", "package.json", "package-lock.json", "docker-compose.yml", "eslint.config.js", "AGENTS.md", "README.md",
     "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "LICENSE", ".editorconfig", ".gitattributes", ".gitignore", ".env", ".env.example",
     "release", "Claude outputs", "_to_delete"]);
-if (fullStack) for (const f of ["app", "bin", "templates", "database", "storage", "vendor", "composer.json", "composer.lock"]) ROOT.add(f);
+// private/: git-ignored private packages (e.g. tam-connect), see foundation.json "gitignore".
+if (fullStack) for (const f of ["app", "bin", "templates", "database", "storage", "vendor", "private", "composer.json", "composer.lock"]) ROOT.add(f);
 for (const f of await readdir(".")) if (!ROOT.has(f)) fail(`not part of the standard layout (move or delete): ${f}`);
 const DOCS = new Set(["ARCHITECTURE.md", "DEVELOPMENT.md", "DEPLOYMENT.md", "ROADMAP.md", "USER_GUIDE.md"]);
 for (const f of existsSync("docs") ? await readdir("docs") : []) if (!DOCS.has(f)) fail(`docs/${f}: the standard docs are ${[...DOCS].join(", ")} — merge it into one of them`);

@@ -1,4 +1,4 @@
-# Managed by Foundation (kit/common/.github/workflows/ci.yml) — do not edit in the project.
+# Managed by Foundation (kit/full-stack/.github/workflows/ci.yml) — do not edit in the project.
 name: CI
 on:
   push:
@@ -23,3 +23,14 @@ jobs:
       - run: npm run build
       - run: docker compose config --quiet
 
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_mysql, pdo_sqlite, mbstring, gd
+      - run: composer install --no-interaction --no-progress
+      - run: find app public database tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: composer test

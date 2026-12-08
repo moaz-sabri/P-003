@@ -101,6 +101,8 @@ if (existsSync(swTemplate)) {
     ])];
     let sw = await readFile(swTemplate, "utf8");
     if (existsSync("src/sw.extra.js")) sw += "\n" + await readFile("src/sw.extra.js", "utf8");
+    // Static files are served cache-first too: a changed one must give a new cache.
+    for (const f of statics) hash.update(await readFile(`${root}/${f}`));
     hash.update(sw);
     sw = sw
         .replace("__CACHE__", `p${project.id}-${hash.digest("hex").slice(0, 8)}`)
