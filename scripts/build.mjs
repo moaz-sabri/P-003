@@ -90,7 +90,8 @@ if (existsSync(swTemplate)) {
     const base = fullStack ? "/" : "./";
     const skip = new Set(cfg.precacheSkip ?? []);
     const statics = fullStack
-        ? (await list(`${root}/icons`)).map(rel)
+        // full-stack: icons, plus the folders in build.precacheDirs (static files the app needs offline, e.g. "models").
+        ? (await Promise.all(["icons", ...(cfg.precacheDirs ?? [])].map(d => list(`${root}/${d}`)))).flat().map(rel)
         : (await list(root)).map(rel).filter(f => !f.startsWith("assets/") && !(cfg.html ?? []).map(p => basename(p)).includes(f) && f !== "manifest.webmanifest");
     // A Set: Cache.addAll() rejects the whole install when one URL appears twice.
     const precache = [...new Set([
