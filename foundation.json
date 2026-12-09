@@ -1,5 +1,5 @@
 {
-  "standard": "2.3.0",
+  "standard": "2.4.0",
   "id": "003",
   "name": "knowledge-cards",
   "title": "Knowledge Cards",
@@ -47,5 +47,8 @@
   },
   "gitignore": [
     "/private/"
+  ],
+  "modules": [
+    "tam-sync"
   ]
 }

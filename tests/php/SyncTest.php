@@ -26,6 +26,12 @@ return [
         assert_throws(fn () => SyncService::validate([['store' => 'cards', 'id' => 'x', 'data' => null, 'at' => '1']]), HttpException::class);
         assert_same(1, count(SyncService::validate([['store' => 'cards', 'id' => 'x', 'data' => null, 'at' => 1]])));
     },
+    'composite keys (app/Config/sync.php ids) need no id field; other stores do' => function (): void {
+        $link = ['collection_id' => 'c1', 'card_id' => 'k1'];
+        assert_same(1, count(SyncService::validate([['store' => 'collection_cards', 'id' => 'c1:k1', 'data' => $link, 'at' => 1]])));
+        assert_throws(fn () => SyncService::validate([['store' => 'card_tags', 'id' => 'a:b', 'data' => ['id' => 'other'], 'at' => 1]]), HttpException::class);
+        assert_throws(fn () => SyncService::validate([['store' => 'cards', 'id' => 'x', 'data' => ['title' => 'no id'], 'at' => 1]]), HttpException::class);
+    },
     'round trip: push, then another device pulls after its cursor' => function () use ($account, $note, $put): void {
         $user = $account();
         $sync = new SyncService();

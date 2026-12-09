@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { freshRepos, makeCard, makeLog } from "./helpers.mjs";
 import { openDatabase, syncStorage, SYNCED, syncId, req, runTransaction } from "../src/js/repositories/db.js";
 import { createRepositories } from "../src/js/repositories/index.js";
-import { createSync } from "../src/js/services/sync.js";
+import { createSync } from "../src/js/foundation/sync.js";
 import { labelId, logId, newId } from "../src/js/domain/id.js";
 
 function server() {

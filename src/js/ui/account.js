@@ -4,8 +4,8 @@ import { h } from "../foundation/ui/dom.js";
 import { t, getLocale } from "../i18n.js";
 import { card, button, toast, notifyDataChanged, confirmDialog } from "./components.js";
 import { syncStorage, onSyncedChange, SYNCED, syncId } from "../repositories/db.js";
-import { createSync } from "../services/sync.js";
-import * as account from "../services/account.js";
+import { createSync } from "../foundation/sync.js";
+import * as account from "../foundation/account.js";
 
 const SYNC_DELAY = 2000;
 const SYNC_EVERY = 60000;

@@ -180,7 +180,7 @@ function tracked(tx, name, touched) {
 }
 
 /**
- * Storage for services/sync.js: all(store) and an atomic commit(ops) that is NOT noted in the outbox
+ * Storage for foundation/sync.js: all(store) and an atomic commit(ops) that is NOT noted in the outbox
  * (remote changes, outbox and sync state). A record a unique index refuses is skipped, not fatal.
  */
 export function syncStorage(db) {

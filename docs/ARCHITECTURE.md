@@ -40,7 +40,7 @@ core            pure functions, no I/O                (js/domain)
 ```
 - UI never calls IndexedDB. Services never touch the DOM. `core` imports nothing from other layers.
 - Dependencies are injected: `main.js` builds `repos` → `services` → `ctx` and passes `ctx` to pages. Tests build the same graph over `fake-indexeddb`.
-- Sync sits under the repositories: `runTransaction` notes writes of synced stores in `outbox`, and `services/sync.js` applies remote changes through `syncStorage()`, so services and UI know nothing about it.
+- Sync sits under the repositories: `runTransaction` notes writes of synced stores in `outbox`, and `foundation/sync.js` (the Foundation `tam-sync` module) applies remote changes through `syncStorage()`, so services and UI know nothing about it.
 
 #### Storage (IndexedDB, schema v2)
 Stores: `cards`, `collections`, `collection_cards` (composite key), `categories`, `tags` (unique `name_key`), `card_tags`, `review_sessions`, `review_logs`, `settings`; v2 adds `outbox` and `sync` (optional account sync).

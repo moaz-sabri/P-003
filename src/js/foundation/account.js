@@ -1,3 +1,4 @@
+// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
 // The optional account: sign-in through TAM (a redirect), so data can sync between devices.
 // Without a server (static hosting) or without TAM settings, the app simply stays local.
 export class ApiError extends Error {

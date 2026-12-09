@@ -1,9 +1,10 @@
 <?php
 declare(strict_types=1);
+// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
 
 namespace App\Services;
 
-use App\Core\{Cache, HttpException, Lang, Logger, Request};
+use App\Core\{Cache, Config, HttpException, Lang, Logger, Request};
 use App\Repositories\UserRepository;
 use TamConnect\{TamClient, TamException};
 
@@ -11,16 +12,20 @@ use TamConnect\{TamClient, TamException};
  * Optional sign-in through TAM, only for syncing between devices: the app works fully without it.
  * TAM owns accounts, passwords and plans; this project keeps the TAM id, name, plan key and refresh token.
  *
- * The local session is a signed token (HS256 with APP_KEY, 1 day) in the httponly cookie p003_auth;
- * cookie writes also need X-CSRF-Token = cookie p003_csrf. Every TAM_CHECK seconds the TAM session is
- * renewed: TAM rejects it → the local session ends; TAM unreachable → keep working.
+ * The local session is a signed token (HS256 with APP_KEY). The web page keeps it for 1 day in the httponly cookie
+ * p003_auth (writes also need X-CSRF-Token = cookie p003_csrf). A browser extension (app/Config/sync.php
+ * 'extension' => true) signs in through chrome.identity.launchWebAuthFlow: it gets the token back in the redirect
+ * fragment (30 days) and sends it as "Authorization: Bearer". Every TAM_CHECK seconds the TAM session is renewed: TAM rejects it → the local
+ * session ends; TAM unreachable → keep working.
  */
 final class AuthService
 {
     public const COOKIE = 'p003_auth';
     public const CSRF_COOKIE = 'p003_csrf';
     public const STATE_COOKIE = 'p003_tam_state';
+    public const EXT_COOKIE = 'p003_tam_ext';
     private const TTL = 86400;
+    private const EXT_TTL = 2592000;
     private const TAM_CHECK = 900;
 
     public function __construct(private readonly UserRepository $users = new UserRepository())
@@ -47,16 +52,33 @@ final class AuthService
         return $cookie !== '' && $header !== '' && hash_equals($cookie, $header);
     }
 
-    /** Where the browser goes to sign in (TAM login page). */
-    public function loginUrl(): string
+    /**
+     * A redirect the extension may be sent back to: the identity API's own https addresses only
+     * (Chrome, Edge, Brave: <id>.chromiumapp.org · Firefox: <id>.extensions.allizom.org).
+     */
+    public static function extensionRedirect(?string $url): ?string
+    {
+        $ok = $url !== null && strlen($url) <= 200 && Config::get('sync.extension', false) === true
+            && preg_match('#^https://[a-z0-9]{20,64}\.(chromiumapp\.org|extensions\.allizom\.org)(/[A-Za-z0-9._~/-]*)?$#', $url) === 1;
+        return $ok ? $url : null;
+    }
+
+    /** Where the browser goes to sign in (TAM login page). $extension = where to send the extension back afterwards. */
+    public function loginUrl(?string $extension = null): string
     {
         $state = self::b64(random_bytes(24));
         setcookie(self::STATE_COOKIE, $state, self::cookieOptions(time() + 600, true));
+        setcookie(self::EXT_COOKIE, (string) $extension, self::cookieOptions($extension === null ? time() - 3600 : time() + 600, true));
         return self::tam()->authorizeUrl($state);
     }
 
+    public static function clearExtensionCookie(): void
+    {
+        setcookie(self::EXT_COOKIE, '', self::cookieOptions(time() - 3600, true));
+    }
+
     /** TAM sent the browser back with ?code&state: exchange the code server-to-server and sign in. */
-    public function completeLogin(string $code, string $state, ?string $expectedState, string $ip): array
+    public function completeLogin(string $code, string $state, ?string $expectedState, string $ip, bool $cookies = true): array
     {
         self::limit('login', $ip, 20, 300);
         setcookie(self::STATE_COOKIE, '', self::cookieOptions(time() - 3600, true));
@@ -81,7 +103,8 @@ final class AuthService
         $id = $this->users->findByTamUid($tamUid)['id']
             ?? $this->users->createFromTam($tamUid, (string) ($tam['name'] ?? ''), (string) ($tam['plan'] ?? 'user'));
         $this->users->saveTamSession($id, (string) $tokens['refresh_token'], (string) ($tam['name'] ?? ''), (string) ($tam['plan'] ?? ''));
-        return $this->signIn((array) $this->users->find($id));
+        $user = (array) $this->users->find($id);
+        return $cookies ? $this->signIn($user) : $user;
     }
 
     /** Whether this install can sign in through TAM (private client present and configured). */
@@ -110,11 +133,11 @@ final class AuthService
         }
     }
 
-    public static function token(array $user, ?int $now = null): string
+    public static function token(array $user, ?int $now = null, int $ttl = self::TTL): string
     {
         $now ??= time();
         $head = self::b64((string) json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
-        $body = self::b64((string) json_encode(['sub' => (int) $user['id'], 'iat' => $now, 'exp' => $now + self::TTL]));
+        $body = self::b64((string) json_encode(['sub' => (int) $user['id'], 'iat' => $now, 'exp' => $now + $ttl]));
         return "$head.$body." . self::b64(hash_hmac('sha256', "$head.$body", self::secret(), true));
     }
 
@@ -151,6 +174,12 @@ final class AuthService
         if (Cache::hit('p003:' . $bucket . ':' . hash('sha256', $ip), $window) > $max) {
             throw new HttpException('rate_limited', 429, Lang::t('error.rate_limited'));
         }
+    }
+
+    /** The token the extension keeps after signing in. */
+    public static function extensionToken(array $user): string
+    {
+        return self::token($user, null, self::EXT_TTL);
     }
 
     private function signIn(array $user): array
