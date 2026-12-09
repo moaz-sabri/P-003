@@ -1,0 +1,7 @@
+{% extends 'layouts/base.twig' %}
+{# The app shell: the client draws every page from the data on this device. #}
+{% block body %}
+  <div id="app"><p class="boot">…</p></div>
+  <noscript>JavaScript is required.</noscript>
+  <script type="module" src="{{ asset('assets/app.js') }}"></script>
+{% endblock %}

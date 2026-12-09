@@ -1,4 +1,4 @@
-import { newId } from "../domain/id.js";
+import { newId, labelId, logId } from "../domain/id.js";
 import { normalizeText } from "../domain/text.js";
 import { parseCsv, toCsv, unguardCell } from "../domain/csv.js";
 import { AppError, NotFoundError } from "../domain/errors.js";
@@ -23,13 +23,13 @@ export const findDup = (index, key, language) => (index.get(key) ?? []).find((c)
 /** Finds or creates categories/tags by normalized name inside a write transaction. */
 export async function labeler(db, store) {
     const rows = await db.all(store);
-    const byKey = new Map(rows.map((r) => [r.name_key, r])), ids = new Set(rows.map((r) => r.id));
+    const byKey = new Map(rows.map((r) => [r.name_key, r]));
     return {
-        async ensure(name, preferredId) {
+        async ensure(name) {
             const key = normalizeText(name);
             if (byKey.has(key)) return byKey.get(key);
-            const rec = { id: preferredId && !ids.has(preferredId) ? preferredId : newId(), name: String(name).normalize("NFC").replace(/\s+/gu, " ").trim(), name_key: key, color: null, created_at: new Date().toISOString() };
-            await db.add(store, rec); ids.add(rec.id); byKey.set(key, rec);
+            const rec = { id: labelId(store, key), name: String(name).normalize("NFC").replace(/\s+/gu, " ").trim(), name_key: key, color: null, created_at: new Date().toISOString() };
+            await db.add(store, rec); byKey.set(key, rec);
             return rec;
         }
     };
@@ -190,8 +190,8 @@ export function createBackupService(repos, { now = () => new Date() } = {}) {
 
         const cats = await labeler(db, "categories"), tagger = await labeler(db, "tags");
         const catMap = new Map(), tagMap = new Map();
-        for (const c of d.categories) catMap.set(c.id, (await cats.ensure(c.name, c.id)).id);
-        for (const x of d.tags) tagMap.set(x.id, (await tagger.ensure(x.name, x.id)).id);
+        for (const c of d.categories) catMap.set(c.id, (await cats.ensure(c.name)).id);
+        for (const x of d.tags) tagMap.set(x.id, (await tagger.ensure(x.name)).id);
 
         const existingCards = new Map((await db.all("cards")).map((c) => [c.id, c]));
         const idx = titleIndex([...existingCards.values()]);
@@ -240,7 +240,7 @@ export function createBackupService(repos, { now = () => new Date() } = {}) {
         for (const l of d.review_logs) {
             const day = `${l.card_id}|${l.local_date}`;
             if (logIds.has(l.id) || days.has(day) || !presentCards.has(l.card_id) || !sessionIds.has(l.session_id)) { r.logsSkipped++; continue; } // one log per card per day, always
-            await db.add("review_logs", l); logIds.add(l.id); days.add(day); r.logsAdded++;
+            await db.add("review_logs", { ...l, id: logId(l.card_id, l.local_date) }); logIds.add(l.id); days.add(day); r.logsAdded++;
         }
 
         const haveKeys = new Set((await db.all("settings")).map((s) => s.key));

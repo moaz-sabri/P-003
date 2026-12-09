@@ -1,0 +1,8 @@
+#!/usr/bin/env php
+<?php
+// Managed by Foundation (kit/full-stack/bin/console) — do not edit in the project.
+// Project commands live in app/Config/commands.php.
+declare(strict_types=1);
+
+require __DIR__ . '/../app/bootstrap.php';
+exit(App\Core\Console::run($argv));

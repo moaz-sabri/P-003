@@ -5,6 +5,7 @@ import { applyTheme } from "../../theme.js";
 import { exportData } from "../data-actions.js";
 import { openImportDialog } from "../import-dialog.js";
 import { fmtDate } from "../stats-view.js";
+import { accountCard } from "../account.js";
 
 const fmtBytes = (n) => (n == null ? t("data.unknown") : n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
 
@@ -34,6 +35,7 @@ export async function renderSettings(ctx) {
 
     return h("div", { class: "stack" }, h("h1", {}, t("nav.settings")),
         card(h("h2", {}, t("settings.appearance")), h("div", { class: "stack" }, themeField, langField)),
+        accountCard(ctx),
         card(h("h2", {}, t("data.health")), h("div", { class: "grid statgrid" },
             kv(t("data.lastBackup"), lastBackup ? fmtDate(lastBackup) : t("data.never")), kv(t("data.cardsCount"), cards.length), kv(t("data.collectionsCount"), collections.length),
             kv(t("data.size"), fmtBytes(info.usage)), kv(t("data.storage"), info.persisted == null ? t("data.unknown") : badge(info.persisted ? t("data.persistent") : t("data.notPersistent"), info.persisted ? "success" : undefined))),

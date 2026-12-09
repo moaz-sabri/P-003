@@ -1,17 +1,7 @@
-# Apache / shared hosting: upload the contents of app/ as-is. No build, no Node, no PHP needed.
-AddType application/manifest+json .webmanifest
-AddType text/javascript .js .mjs
-AddDefaultCharset UTF-8
+# Managed by Foundation. Apache / shared hosting only (nginx ignores it: use deploy/nginx.conf from the zip).
+# Everything that is not a real file goes to index.php.
 Options -Indexes
-DirectoryIndex index.html
-
-<IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "DENY"
-    Header always set Referrer-Policy "no-referrer"
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
-    Header set Cache-Control "no-cache"
-</IfModule>
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json
-</IfModule>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

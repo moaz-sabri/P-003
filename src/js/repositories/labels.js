@@ -1,5 +1,5 @@
 import { req, runTransaction } from "./db.js";
-import { newId } from "../domain/id.js";
+import { labelId } from "../domain/id.js";
 import { nowIso } from "../domain/dates.js";
 import { normalizeText } from "../domain/text.js";
 
@@ -8,7 +8,7 @@ export async function ensureLabel(store, name) {
     const key = normalizeText(name);
     const existing = await req(store.index("name_key").get(key));
     if (existing) return existing;
-    const record = { id: newId(), name: String(name).normalize("NFC").replace(/\s+/gu, " ").trim(), name_key: key, color: null, created_at: nowIso() };
+    const record = { id: labelId(store.name, key), name: String(name).normalize("NFC").replace(/\s+/gu, " ").trim(), name_key: key, color: null, created_at: nowIso() };
     await req(store.add(record));
     return record;
 }
