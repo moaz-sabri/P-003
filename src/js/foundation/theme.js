@@ -5,7 +5,14 @@
 //   theme.set("dark");
 
 export const MODES = ["auto", "light", "dark"];
-const store = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+// Only a usable Storage counts: Node 25 exposes a global localStorage stub
+// without methods unless --localstorage-file is given.
+const store = () => {
+    try {
+        const s = globalThis.localStorage;
+        return s && typeof s.getItem === 'function' && typeof s.setItem === 'function' ? s : null;
+    } catch { return null; }
+};
 
 /** @param {{ storageKey?: string|null, initial?: string, attribute?: string }} options */
 export function createTheme({ storageKey = null, initial = "auto", attribute = "data-bs-theme" } = {}) {

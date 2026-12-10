@@ -17,7 +17,14 @@ const META = {
 };
 const ATTRS = ["placeholder", "title", "aria-label", "alt", "content", "label", "value"];
 
-const store = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+// Only a usable Storage counts: Node 25 exposes a global localStorage stub
+// without methods unless --localstorage-file is given.
+const store = () => {
+    try {
+        const s = globalThis.localStorage;
+        return s && typeof s.getItem === 'function' && typeof s.setItem === 'function' ? s : null;
+    } catch { return null; }
+};
 
 /**
  * @param {{ messages: Record<string, Record<string,string>>, defaultLang?: string, fallback?: string,
