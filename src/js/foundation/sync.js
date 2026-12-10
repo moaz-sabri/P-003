@@ -1,5 +1,5 @@
-// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
-// Optional sync with the account (sign-in through TAM). Without an account nothing here talks to a server.
+// Managed by Foundation (kit/modules/ms-sync) — do not edit in the project.
+// Optional sync with the account (sign-in through MS). Without an account nothing here talks to a server.
 // tracked(): every committed change of a synced store is noted in "outbox" in the same transaction,
 //   so changes made offline or before signing in are never missed.
 // createSync(): pushes the outbox and pulls the account's changes after the cursor; the latest edit wins.

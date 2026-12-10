@@ -1,6 +1,6 @@
-// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
-// The optional account: sign-in through TAM (a redirect), so data can sync between devices.
-// Without a server (static hosting) or without TAM settings, the app simply stays local.
+// Managed by Foundation (kit/modules/ms-sync) — do not edit in the project.
+// The optional account: sign-in through MS (a redirect), so data can sync between devices.
+// Without a server (static hosting) or without MS settings, the app simply stays local.
 export class ApiError extends Error {
     constructor(status, code) { super(code); this.status = status; this.code = code; }
 }
@@ -35,7 +35,7 @@ export async function status() {
 export const login = () => { location.href = "/auth/login"; };
 export const logout = () => api("/api/auth/logout", {});
 
-/** Reads and removes the sign-in result TAM sent back (?signed_in=1 / ?auth_error=code). */
+/** Reads and removes the sign-in result MS sent back (?signed_in=1 / ?auth_error=code). */
 export function takeReturn() {
     const params = new URLSearchParams(location.search);
     const result = params.has("signed_in") ? "signed_in" : params.get("auth_error");

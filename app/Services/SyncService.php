@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
+// Managed by Foundation (kit/modules/ms-sync) — do not edit in the project.
 
 namespace App\Services;
 

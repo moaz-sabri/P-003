@@ -1,4 +1,4 @@
-// The optional account: sign-in through TAM, then sync between devices. The app never waits for it.
+// The optional account: sign-in through MS, then sync between devices. The app never waits for it.
 // startAccount() wires it at boot; accountCard() is the Settings card (hidden where sign-in is off).
 import { h } from "../foundation/ui/dom.js";
 import { t, getLocale } from "../i18n.js";

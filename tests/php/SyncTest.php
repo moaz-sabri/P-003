@@ -9,7 +9,7 @@ use App\Services\SyncService;
 $account = function (string $plan = 'user'): array {
     Migrator::run();
     $users = new UserRepository();
-    return (array) $users->find($users->createFromTam('tam-' . bin2hex(random_bytes(4)), 'Test', $plan));
+    return (array) $users->find($users->createFromMs('ms-' . bin2hex(random_bytes(4)), 'Test', $plan));
 };
 $note = fn (string $id, string $title): array => ['id' => $id, 'title' => $title, 'kind' => 'idea', 'body' => '', 'date' => '', 'pinned' => false, 'createdAt' => 1];
 $put = fn (array $data, int $at, string $store = 'cards'): array => ['store' => $store, 'id' => $data['id'], 'data' => $data, 'at' => $at];

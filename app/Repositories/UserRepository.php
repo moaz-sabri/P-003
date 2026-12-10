@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
-// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
+// Managed by Foundation (kit/modules/ms-sync) — do not edit in the project.
 
 namespace App\Repositories;
 
 use App\Models\User;
 
-/** Accounts live in TAM; this table keeps the TAM id, name, plan key, TAM session and the sync counter. */
+/** Accounts live in MS; this table keeps the MS id, name, plan key, MS session and the sync counter. */
 final class UserRepository
 {
     private const PUBLIC = ['id', 'name', 'plan'];
@@ -18,27 +18,27 @@ final class UserRepository
         return $user ? self::shape($user->toArray()) : null;
     }
 
-    public function findByTamUid(string $tamUid): ?array
+    public function findByMsUid(string $msUid): ?array
     {
-        $user = User::query()->where('tam_uid', $tamUid)->first(self::PUBLIC);
+        $user = User::query()->where('ms_uid', $msUid)->first(self::PUBLIC);
         return $user ? self::shape($user->toArray()) : null;
     }
 
-    public function createFromTam(string $tamUid, string $name, string $plan): int
+    public function createFromMs(string $msUid, string $name, string $plan): int
     {
-        return (int) User::query()->create(['tam_uid' => $tamUid, 'name' => $name, 'plan' => $plan !== '' ? $plan : 'user'])->getKey();
+        return (int) User::query()->create(['ms_uid' => $msUid, 'name' => $name, 'plan' => $plan !== '' ? $plan : 'user'])->getKey();
     }
 
     /** @return array{refresh:?string,checked_at:int} */
-    public function tamSession(int $id): array
+    public function msSession(int $id): array
     {
-        $row = User::query()->find($id, ['tam_refresh', 'tam_checked_at']);
-        return ['refresh' => $row?->getAttribute('tam_refresh') ?: null, 'checked_at' => (int) ($row?->getAttribute('tam_checked_at') ?? 0)];
+        $row = User::query()->find($id, ['ms_refresh', 'ms_checked_at']);
+        return ['refresh' => $row?->getAttribute('ms_refresh') ?: null, 'checked_at' => (int) ($row?->getAttribute('ms_checked_at') ?? 0)];
     }
 
-    public function saveTamSession(int $id, ?string $refresh, ?string $name = null, ?string $plan = null): void
+    public function saveMsSession(int $id, ?string $refresh, ?string $name = null, ?string $plan = null): void
     {
-        $data = ['tam_refresh' => $refresh, 'tam_checked_at' => time()];
+        $data = ['ms_refresh' => $refresh, 'ms_checked_at' => time()];
         if ($name !== null && $name !== '') {
             $data['name'] = $name;
         }
@@ -49,12 +49,12 @@ final class UserRepository
     }
 
     /**
-     * Claims the right to renew the TAM session. Refresh tokens rotate, so two parallel
+     * Claims the right to renew the MS session. Refresh tokens rotate, so two parallel
      * requests must not both spend the same one (the loser would end a valid session).
      */
     public function claimRenewal(int $id, int $seenCheckedAt): bool
     {
-        return User::query()->whereKey($id)->where('tam_checked_at', $seenCheckedAt)->update(['tam_checked_at' => time()]) === 1;
+        return User::query()->whereKey($id)->where('ms_checked_at', $seenCheckedAt)->update(['ms_checked_at' => time()]) === 1;
     }
 
     /**

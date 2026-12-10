@@ -14,7 +14,7 @@
   "autoload": {
     "psr-4": {
       "App\\": "app/",
-      "TamConnect\\": "private/tam-connect/src/"
+      "MsConnect\\": "private/ms-connect/src/"
     },
     "files": [
       "app/Core/helpers.php"

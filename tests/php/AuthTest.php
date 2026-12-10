@@ -1,5 +1,5 @@
 <?php
-// Session tokens, the TAM return check, renewal locking and plan limits. TAM itself is never called.
+// Session tokens, the MS return check, renewal locking and plan limits. MS itself is never called.
 declare(strict_types=1);
 
 use App\Core\{App, HttpException, Migrator, Request};
@@ -34,7 +34,7 @@ return [
     'an expired token is rejected' => function (): void {
         assert_same(null, AuthService::verify(AuthService::token(['id' => 42], time() - 86400 * 2)));
     },
-    'a return from TAM without the matching state is refused' => function (): void {
+    'a return from MS without the matching state is refused' => function (): void {
         $auth = new AuthService();
         foreach ([['code', 'other', 'expected'], ['code', 'x', null], ['', 'x', 'x']] as [$code, $state, $expected]) {
             try {
@@ -45,8 +45,8 @@ return [
             }
         }
     },
-    'the account works without TAM settings: status says sign-in is off' => function (): void {
-        foreach (['TAM_URL', 'TAM_CLIENT_ID', 'TAM_CLIENT_SECRET', 'TAM_REDIRECT_URI'] as $k) {
+    'the account works without MS settings: status says sign-in is off' => function (): void {
+        foreach (['MS_URL', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET', 'MS_REDIRECT_URI'] as $k) {
             setEnv($k, null);
         }
         $res = App::handle(require base_path('app/routes.php'), new Request('GET', '/api/auth/me', [], [], [], ['HTTP_ACCEPT' => 'application/json'], []));
@@ -59,13 +59,13 @@ return [
         $res = App::handle(require base_path('app/routes.php'), new Request('POST', '/api/sync', [], [], [], ['HTTP_ACCEPT' => 'application/json'], []));
         assert_same(401, $res->status);
     },
-    'only one request may renew a TAM session (refresh tokens rotate)' => function (): void {
+    'only one request may renew a MS session (refresh tokens rotate)' => function (): void {
         Migrator::run();
         $users = new UserRepository();
-        $id = $users->createFromTam('tam-' . bin2hex(random_bytes(4)), 'Sara', 'member');
-        $users->saveTamSession($id, 'refresh-1');
-        User::query()->whereKey($id)->update(['tam_checked_at' => 1]);   // due for renewal
-        $seen = $users->tamSession($id)['checked_at'];
+        $id = $users->createFromMs('ms-' . bin2hex(random_bytes(4)), 'Sara', 'member');
+        $users->saveMsSession($id, 'refresh-1');
+        User::query()->whereKey($id)->update(['ms_checked_at' => 1]);   // due for renewal
+        $seen = $users->msSession($id)['checked_at'];
         assert_true($users->claimRenewal($id, $seen));
         assert_same(false, $users->claimRenewal($id, $seen));
         assert_same(['id' => $id, 'name' => 'Sara', 'plan' => 'member'], $users->find($id));

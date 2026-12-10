@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Synced stores for the tam-sync module (Foundation), as in src/js/repositories/db.js SYNCED:
+// Synced stores for the ms-sync module (Foundation), as in src/js/repositories/db.js SYNCED:
 // store => largest record in bytes. settings stay on the device (theme, language, last backup).
 $record = 65536;
 

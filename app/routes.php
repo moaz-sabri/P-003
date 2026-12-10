@@ -18,7 +18,7 @@ return static function (Router $r): void {
         $r->get('/', [PageController::class, 'show']);
         $r->get('/api/health', [HealthController::class, 'show']);
 
-        // Optional account (sync between devices). Accounts live in TAM.
+        // Optional account (sync between devices). Accounts live in MS.
         $r->get('/auth/login', [AuthController::class, 'login']);
         $r->get('/auth/callback', [AuthController::class, 'callback']);
         $r->get('/api/auth/me', [AuthController::class, 'me']);

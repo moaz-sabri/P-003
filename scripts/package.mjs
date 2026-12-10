@@ -12,7 +12,7 @@ const project = JSON.parse(await readFile("foundation.json", "utf8"));
 const fullStack = project.type === "full-stack";
 const fail = msg => { console.error(`error ${msg}`); process.exit(1); };
 
-// private/ holds git-ignored packages that composer autoloads (e.g. tam-connect): the server needs them.
+// private/ holds git-ignored packages that composer autoloads (e.g. ms-connect): the server needs them.
 const DIRS = ["app", "bin", "database", "public", "templates", "vendor", "private", "storage", "src/i18n"];
 const FILES = ["composer.json", "composer.lock", ".env.example", "README.md", "LICENSE"];
 const RUNTIME = ["storage/cache/", "storage/db/", "storage/logs/", "storage/uploads/", "public/uploads/"];

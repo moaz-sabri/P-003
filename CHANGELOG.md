@@ -5,12 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
-- حساب اختياري عبر TAM للمزامنة بين الأجهزة (نموذج P-005/P-006): التطبيق يعمل كاملاً بلا حساب كما كان.
+- حساب اختياري عبر MS للمزامنة بين الأجهزة (نموذج P-005/P-006): التطبيق يعمل كاملاً بلا حساب كما كان.
   - الخادم: `AuthService`، `SyncService` (آخر تعديل يفوز)، `PlanLimits` (records: 10000 / 100000 / بلا حد).
   - العميل: `runTransaction` يسجّل الكتابات في `outbox` في المعاملة نفسها؛ قسم «الحساب والمزامنة» في الإعدادات (ar/en/de).
 - IndexedDB الإصدار 2: `outbox` و`sync`، وهويات ثابتة للتصنيفات والوسوم وسجلات المراجعة (ترحيل البيانات القديمة) وبطاقات المكتبة الجديدة.
 ### Changed
-- الدخول والمزامنة من وحدة Foundation `tam-sync` (Standard 2.4.0): حُذفت `services/{sync,account}.js` المكررة؛ المخازن والمفاتيح المركبة في `app/Config/sync.php`.
+- الدخول والمزامنة من وحدة Foundation `ms-sync` (Standard 2.4.0): حُذفت `services/{sync,account}.js` المكررة؛ المخازن والمفاتيح المركبة في `app/Config/sync.php`.
 - `frontend` → `full-stack` (Foundation 2.3.0): البناء في `public/`، وقشرة الصفحة `templates/pages/index.twig`.
 - Foundation Standard 2.2.0: `npm run package` يبني زيب النشر.
 - Foundation Standard v2: `app/` → `src/` (source) + `public/` (icons, library, .htaccess) + `dist/` (build).

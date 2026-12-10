@@ -9,8 +9,8 @@
 | domain | `src/js/domain/{dates,text,search,stats,csv,id,errors}.js` | منطق نقي: تواريخ محلية، بحث، إحصاء، CSV، أخطاء مصنّفة |
 | services | `src/js/services/{cards,collections,review,stats,backup,package,library,overview}.js` | قواعد العمل: مراجعة مرة يومياً، استيراد ذرّي، المكتبة |
 | repositories | `src/js/repositories/db.js` + مستودع لكل مخزن | IndexedDB `p003` و`runTransaction` (يسجّل الكتابات المتزامنة في `outbox`) |
-| services (مزامنة) | `src/js/services/{sync,account}.js`، `ui/account.js` | رفع `outbox` وسحب تغييرات الحساب؛ الدخول عبر TAM |
-| الخادم | `app/` | Controller → Service → Repository: `AuthService` (TAM)، `SyncService`، `UserRepository`/`RecordRepository` |
+| services (مزامنة) | `src/js/services/{sync,account}.js`، `ui/account.js` | رفع `outbox` وسحب تغييرات الحساب؛ الدخول عبر MS |
+| الخادم | `app/` | Controller → Service → Repository: `AuthService` (MS)، `SyncService`، `UserRepository`/`RecordRepository` |
 | ui | `src/js/ui/*.js`، `ui/pages/*.js`، `ui/router.js` | الشاشات بمسارات `#/…` وهيكل Foundation (`ui/shell.js`) |
 
 ## البيانات
@@ -26,7 +26,7 @@ IndexedDB باسم `p003` (المخطط والإصدارات في `repositories/
 ### Architecture
 
 #### Goals and constraints
-- **Local-first**: data lives in the browser (IndexedDB). An optional account (sign-in through TAM) syncs it between devices; the app never waits for the server. No notifications, gamification or social features.
+- **Local-first**: data lives in the browser (IndexedDB). An optional account (sign-in through MS) syncs it between devices; the app never waits for the server. No notifications, gamification or social features.
 - **Foundation full-stack**: PHP + MySQL only for sign-in and sync; the build (esbuild + sass) goes to `public/`. Shared hosting: `npm run package`; Docker: `app-003` + `web-003` + `mysql-003`.
 - **Correctness of review data** over convenience: the once-per-day rule and statistics are enforced/derived at the data layer, never trusted to the UI.
 
@@ -40,7 +40,7 @@ core            pure functions, no I/O                (js/domain)
 ```
 - UI never calls IndexedDB. Services never touch the DOM. `core` imports nothing from other layers.
 - Dependencies are injected: `main.js` builds `repos` → `services` → `ctx` and passes `ctx` to pages. Tests build the same graph over `fake-indexeddb`.
-- Sync sits under the repositories: `runTransaction` notes writes of synced stores in `outbox`, and `foundation/sync.js` (the Foundation `tam-sync` module) applies remote changes through `syncStorage()`, so services and UI know nothing about it.
+- Sync sits under the repositories: `runTransaction` notes writes of synced stores in `outbox`, and `foundation/sync.js` (the Foundation `ms-sync` module) applies remote changes through `syncStorage()`, so services and UI know nothing about it.
 
 #### Storage (IndexedDB, schema v2)
 Stores: `cards`, `collections`, `collection_cards` (composite key), `categories`, `tags` (unique `name_key`), `card_tags`, `review_sessions`, `review_logs`, `settings`; v2 adds `outbox` and `sync` (optional account sync).

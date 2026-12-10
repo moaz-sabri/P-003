@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Managed by Foundation (kit/modules/tam-sync) — do not edit in the project.
+// Managed by Foundation (kit/modules/ms-sync) — do not edit in the project.
 
 namespace App\Controllers;
 
@@ -8,7 +8,7 @@ use App\Core\{HttpException, Lang, Logger, Request, Response};
 use App\Services\AuthService;
 
 /**
- * Optional TAM sign-in: /auth/login → TAM → /auth/callback.
+ * Optional MS sign-in: /auth/login → MS → /auth/callback.
  * From the extension: /auth/login?redirect=<identity redirect url> → … → <redirect>#token=… (or #error=<code>).
  */
 final class AuthController
@@ -39,7 +39,7 @@ final class AuthController
         try {
             $user = $this->auth->completeLogin($r->str('code', 200), $r->str('state', 200), $r->cookie(AuthService::STATE_COOKIE), $r->ip(), $extension === null);
         } catch (HttpException $e) {
-            Logger::error('TAM callback failed: ' . $e->errorCode . ' (state cookie ' . ($r->cookie(AuthService::STATE_COOKIE) === null ? 'missing' : 'present') . ')');
+            Logger::error('MS callback failed: ' . $e->errorCode . ' (state cookie ' . ($r->cookie(AuthService::STATE_COOKIE) === null ? 'missing' : 'present') . ')');
             return $extension !== null
                 ? Response::redirect($extension . '#error=' . rawurlencode($e->errorCode))
                 : Response::redirect(url('/') . '?auth_error=' . rawurlencode($e->errorCode));

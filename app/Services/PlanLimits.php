@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 /**
- * What each TAM plan allows in this project. TAM only says which plan the account has;
+ * What each MS plan allows in this project. MS only says which plan the account has;
  * the limits and the counting live here. null = unlimited.
  * records = synced records (cards, collections, links, labels, reviews…). Without an account nothing is limited.
  */
