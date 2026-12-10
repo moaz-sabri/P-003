@@ -5,5 +5,5 @@ import { toast } from "./components.js";
 
 export function setupPwa() {
     registerPwa({ onUpdate: (update) => toast(t("pwa.update"), "info", { label: t("pwa.reload"), onClick: update }) });
-    navigator.storage?.persist?.().catch(() => {});
+    navigator.storage?.persist?.().catch(() => {}); // a refusal only means storage may be evicted
 }

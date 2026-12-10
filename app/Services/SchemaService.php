@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Core\Logger;
 use App\Core\Migrator;
 
 /**
@@ -19,7 +20,10 @@ final class SchemaService
             return;
         }
         $lock = @fopen(base_path('storage/cache/schema.lock'), 'c');
-        if ($lock !== false) {
+        if ($lock === false) {
+            // Without the lock two first requests may migrate at once.
+            Logger::warning('Schema: lock file cannot be opened; migrating without a lock');
+        } else {
             flock($lock, LOCK_EX);
         }
         try {
@@ -27,7 +31,10 @@ final class SchemaService
                 if (Migrator::pending()) {
                     Migrator::run();
                 }
-                @file_put_contents($marker, date('c'));
+                if (@file_put_contents($marker, date('c')) === false) {
+                    // Not fatal, but every request will re-check migrations until it is fixed.
+                    Logger::warning('Schema: migration marker cannot be written', ['marker' => basename($marker)]);
+                }
             }
         } finally {
             if ($lock !== false) {

@@ -11,6 +11,7 @@ const fmtBytes = (n) => (n == null ? t("data.unknown") : n < 1024 * 1024 ? `${Ma
 
 async function storageInfo() {
     const s = globalThis.navigator?.storage;
+    // Optional browser APIs: a refusal is shown as "unknown", not as an error.
     const [est, persisted] = await Promise.all([s?.estimate?.().catch(() => null), s?.persisted?.().catch(() => null)]);
     return { usage: est?.usage ?? null, persisted };
 }

@@ -47,7 +47,8 @@ export function startAccount(ctx, db) {
         now: async () => { await run(true); notifyDataChanged(); },
         login: account.login,
         async logout() {
-            await sync.sync().catch(() => {});
+            // A failed last sync is not fatal: pending() below still warns about unsent changes.
+            await sync.sync().catch((error) => console.warn("[sync] final sync before logout failed", error));
             const pending = await sync.pending();
             if (pending && !(await confirmDialog({ title: t("account.logout"), message: t("account.logoutPending", pending) }))) return;
             try {

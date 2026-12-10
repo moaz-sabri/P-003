@@ -50,7 +50,10 @@ async function openAddCards(ctx, collection) {
 }
 
 async function renderDetail(ctx, id) {
-    const col = await ctx.services.collections.get(id).catch(() => null);
+    const col = await ctx.services.collections.get(id).catch((error) => {
+        console.warn("[collections] cannot load collection", id, error);
+        return null;
+    });
     if (!col) { location.hash = "#/collections"; return h("div"); }
     const cards = await ctx.repos.cards.getMany(await ctx.services.collections.cardIds(id));
     const rows = cards.sort((a, b) => a.title.localeCompare(b.title)).map((c) => h("div", { class: "listrow" },
