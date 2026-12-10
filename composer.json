@@ -22,7 +22,7 @@
   },
   "scripts": {
     "test": "php tests/php/run.php",
-    "migrate": "php bin/console migrate"
+    "db:install": "php bin/console db:install"
   },
   "config": {
     "platform": {

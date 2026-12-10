@@ -2,12 +2,12 @@
 // Sync rules and a full round trip on SQLite in memory.
 declare(strict_types=1);
 
-use App\Core\{HttpException, Migrator};
+use App\Core\{HttpException, Schema};
 use App\Repositories\UserRepository;
 use App\Services\SyncService;
 
 $account = function (string $plan = 'user'): array {
-    Migrator::run();
+    Schema::ensure();
     $users = new UserRepository();
     return (array) $users->find($users->createFromMs('ms-' . bin2hex(random_bytes(4)), 'Test', $plan));
 };

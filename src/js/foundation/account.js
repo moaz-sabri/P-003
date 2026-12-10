@@ -17,6 +17,7 @@ export async function api(path, body) {
     } catch {
         throw new ApiError(0, "offline");
     }
+    // A non-JSON body is reported just below as ApiError("unavailable").
     const json = await res.json().catch(() => null);
     if (!res.ok || !json?.ok) throw new ApiError(res.status, json?.error?.code ?? "unavailable");
     return json.data;

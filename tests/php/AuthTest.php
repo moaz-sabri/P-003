@@ -2,7 +2,7 @@
 // Session tokens, the MS return check, renewal locking and plan limits. MS itself is never called.
 declare(strict_types=1);
 
-use App\Core\{App, HttpException, Migrator, Request};
+use App\Core\{App, HttpException, Request, Schema};
 use App\Models\User;
 use App\Repositories\UserRepository;
 use App\Services\{AuthService, PlanLimits};
@@ -60,7 +60,7 @@ return [
         assert_same(401, $res->status);
     },
     'only one request may renew a MS session (refresh tokens rotate)' => function (): void {
-        Migrator::run();
+        Schema::ensure();
         $users = new UserRepository();
         $id = $users->createFromMs('ms-' . bin2hex(random_bytes(4)), 'Sara', 'member');
         $users->saveMsSession($id, 'refresh-1');

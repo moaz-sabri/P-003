@@ -2,6 +2,8 @@
 // `npm run package` → release/<name>-<time>.zip, ready to upload to a plain host (no Docker, no long-running process).
 //   frontend:   the contents of dist/
 //   full-stack: app, public (with built assets), vendor, … + .htaccess, deploy/nginx.conf, DEPLOY.txt
+//   addon "browser-extension": also release/<name>-extension-<version>.zip for the extension stores —
+//     the build root without what only a web server uses (index.php, .htaccess, uploads/, sw.js, manifest.webmanifest).
 // Never packed: .env, databases, logs, caches, uploads, dev sources.
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -69,7 +71,7 @@ const deployNotes = () => `نشر ${project.title} على استضافة PHP (ب
    و APP_URL و DB_HOST و DB_NAME و DB_USER و DB_PASSWORD، واترك REDIS_HOST فارغاً إن لم يتوفر Redis.
 4) أنشئ قاعدة بيانات فارغة ومستخدماً له صلاحيات عليها.
 5) اجعل storage/ و public/uploads/ قابلين للكتابة.
-6) افتح الموقع. (الجداول تُنشأ عند أول زيارة، أو: php bin/console migrate)
+6) افتح الموقع. (الجداول تُبنى من database/schema.sql عند أول زيارة، أو: php bin/console db:install)
 ${(project.deploy?.notes ?? []).map(n => `\n- ${n}`).join("")}
 
 التحديث: فكّ الزيب الجديد فوق القديم. .env وملفات storage و public/uploads ليست في الزيب فلا تُستبدل.
@@ -143,3 +145,22 @@ await mkdir("release", { recursive: true });
 const buffer = zip(entries);
 await writeFile(out, buffer);
 console.log(`✓ ${out} — ${entries.length} entries, ${(buffer.length / 1048576).toFixed(1)} MB`);
+
+// Browser extension: the store package (manifest.json at the zip root).
+const WEB_ONLY = new Set(["index.php", ".htaccess", "sw.js", "manifest.webmanifest"]);
+if ((project.addons ?? []).includes("browser-extension")) {
+    const root = project.build?.root ?? "dist";
+    if (!existsSync(join(root, "manifest.json"))) fail(`${root}/manifest.json is missing — run: npm run build`);
+    const manifest = JSON.parse(await readFile(join(root, "manifest.json"), "utf8"));
+    const ext = [];
+    for (const f of await walk(root)) {
+        const rel = relative(root, f).replaceAll("\\", "/");
+        const base = rel.split("/").pop();
+        if (WEB_ONLY.has(rel) || rel.startsWith("uploads/") || base.startsWith(".") || base.endsWith(".map")) continue;
+        ext.push([rel, await readFile(f)]);
+    }
+    const extOut = `release/${project.name}-extension-${manifest.version}.zip`;
+    const extBuffer = zip(ext);
+    await writeFile(extOut, extBuffer);
+    console.log(`✓ ${extOut} — ${ext.length} files, ${(extBuffer.length / 1048576).toFixed(1)} MB (extension stores)`);
+}

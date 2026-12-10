@@ -38,11 +38,13 @@ const required = [
     "src/js/foundation/i18n.js", "src/js/foundation/theme.js", "src/js/foundation/pwa.js", "src/js/foundation/sw.js",
     "scripts/build.mjs", "scripts/serve.mjs", "docker-compose.yml", "docker/nginx/default.conf", "package.json", "eslint.config.js"
 ];
-if (fullStack) required.push("app/bootstrap.php", "app/routes.php", "app/Core/Database.php", "app/Core/View.php", "public/index.php", "composer.json", "docker/php/Dockerfile");
+if (fullStack) required.push("app/bootstrap.php", "app/routes.php", "app/Core/Database.php", "app/Core/View.php", "public/index.php", "composer.json", "docker/php/Dockerfile", "database/schema.sql");
 else required.push("src/index.html", "src/manifest.webmanifest");
 for (const f of required) if (!existsSync(f)) fail(`missing ${f}`);
 
 const forbidden = ["src/icons", "src/style.css", "app/js"];
+// One schema file, no migrations (decision 0014).
+if (fullStack) forbidden.push("database/migrations", "app/Core/Migrator.php");
 if (!fullStack) forbidden.push("app", "composer.json");
 for (const f of forbidden) if (existsSync(f)) fail(`legacy path must be removed or moved: ${f}`);
 for (const f of await list("src")) if (/\.(ts|tsx)$/.test(f)) fail(`TypeScript is not part of the standard: ${f}`);

@@ -6,7 +6,7 @@ namespace App\Core;
 
 /**
  * php bin/console <command> [--key=value …]
- * Built in: migrate, migrate:baseline, migrate:status, help.
+ * Built in: db:install [--fresh], db:status, help.
  * Project commands: app/Config/commands.php returns ['name' => ['description', fn (array $opts): int]].
  */
 final class Console
@@ -32,20 +32,20 @@ final class Console
     private static function commands(): array
     {
         $builtIn = [
-            'migrate' => ['Apply pending database/migrations/*.sql', function (): int {
-                $ran = Migrator::run();
-                echo $ran ? 'Applied: ' . implode(', ', $ran) . "\n" : "Nothing to migrate.\n";
+            'db:install' => ['Build the database from database/schema.sql (--fresh drops every table first)', function (array $opts): int {
+                try {
+                    $tables = Schema::install(isset($opts['fresh']));
+                } catch (\RuntimeException $e) {
+                    fwrite(STDERR, $e->getMessage() . "\n");
+                    return 1;
+                }
+                echo 'Installed ' . count($tables) . " table(s).\n";
                 return 0;
             }],
-            'migrate:baseline' => ['Mark every migration as applied (databases created before Foundation v2)', function (): int {
-                $m = Migrator::baseline();
-                echo $m ? 'Marked: ' . implode(', ', $m) . "\n" : "Nothing to mark.\n";
-                return 0;
-            }],
-            'migrate:status' => ['List pending migrations', function (): int {
-                $p = Migrator::pending();
-                echo $p ? 'Pending: ' . implode(', ', $p) . "\n" : "Up to date.\n";
-                return 0;
+            'db:status' => ['Compare the database with database/schema.sql', function (): int {
+                $missing = Schema::missing();
+                echo $missing ? 'Missing: ' . implode(', ', $missing) . "\n" : "Database matches database/schema.sql.\n";
+                return $missing ? 1 : 0;
             }],
         ];
         $file = base_path('app/Config/commands.php');
