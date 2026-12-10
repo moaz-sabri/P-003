@@ -48,7 +48,9 @@ if (!function_exists('asset')) {
     {
         static $tag = null;
         if ($tag === null) {
-            $meta = @json_decode((string) @file_get_contents(base_path('public/assets/version.json')), true);
+            // No version.json before the first build: assets are then served without a cache tag.
+            $versionFile = base_path('public/assets/version.json');
+            $meta = is_file($versionFile) ? json_decode((string) file_get_contents($versionFile), true) : null;
             $tag = (string) ($meta['tag'] ?? '');
         }
         $path = ltrim($path, '/');

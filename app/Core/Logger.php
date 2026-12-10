@@ -24,6 +24,9 @@ final class Logger
             return;
         }
         $line = sprintf("[%s] %s %s%s\n", date('c'), $level, $msg, $context ? ' ' . json_encode($context, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '');
-        @file_put_contents($dir . '/app-' . date('Y-m-d') . '.log', $line, FILE_APPEND | LOCK_EX);
+        if (@file_put_contents($dir . '/app-' . date('Y-m-d') . '.log', $line, FILE_APPEND | LOCK_EX) === false) {
+            // The log itself is unwritable: the server log is the last place left.
+            error_log(rtrim($line));
+        }
     }
 }

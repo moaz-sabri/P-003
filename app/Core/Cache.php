@@ -59,7 +59,7 @@ final class Cache
             $r->del($k);
             return;
         }
-        @unlink(self::dir() . '/' . md5($k));
+        self::remove(self::dir() . '/' . md5($k));
     }
 
     public static function flush(): void
@@ -68,7 +68,10 @@ final class Cache
         if ($r = self::redis()) {
             $r->set('ver', $v);
         } else {
-            @file_put_contents(self::dir() . '/ver', $v);
+            // Without the new version every key stays valid: a silent stale cache.
+            if (@file_put_contents(self::dir() . '/ver', $v, LOCK_EX) === false) {
+                Logger::error('Cache: flush could not write the version file');
+            }
         }
         self::$ver = $v;
     }
@@ -104,7 +107,7 @@ final class Cache
             $r->del('hit:' . $key);
             return;
         }
-        @unlink(self::dir() . '/' . md5('hit:' . $key));
+        self::remove(self::dir() . '/' . md5('hit:' . $key));
     }
 
     private static function version(): string
@@ -112,7 +115,9 @@ final class Cache
         if (self::$ver !== null) {
             return self::$ver;
         }
-        $v = self::redis() ? self::redis()->get('ver') : @file_get_contents(self::dir() . '/ver');
+        // A missing version file is the normal first state (version 0).
+        $f = self::dir() . '/ver';
+        $v = self::redis() ? self::redis()->get('ver') : (is_file($f) ? file_get_contents($f) : false);
         return self::$ver = ($v ?: '0');
     }
 
@@ -131,7 +136,7 @@ final class Cache
         if (is_array($data) && (int) ($data['exp'] ?? 0) > time()) {
             return $data;
         }
-        @unlink($f);
+        self::remove($f);
         return null;
     }
 
@@ -139,18 +144,32 @@ final class Cache
     {
         $v['exp'] = time() + $ttl;
         $json = (string) json_encode($v, JSON_UNESCAPED_UNICODE);
+        // Rate limits are built on these writes: a lost write is a limit that
+        // is never enforced, so it must at least be visible in the log.
         if ($r = self::redis()) {
-            $r->setEx($k, $ttl, $json);
+            if (!$r->setEx($k, $ttl, $json)) {
+                Logger::error('Cache: Redis write failed', ['key' => $k]);
+            }
             return;
         }
-        @file_put_contents(self::dir() . '/' . md5($k), $json, LOCK_EX);
+        if (@file_put_contents(self::dir() . '/' . md5($k), $json, LOCK_EX) === false) {
+            Logger::error('Cache: file write failed', ['dir' => self::dir()]);
+        }
+    }
+
+    /** Expired or forgotten entries must go; one that cannot be removed would be served again. */
+    private static function remove(string $file): void
+    {
+        if (is_file($file) && !@unlink($file)) {
+            Logger::error('Cache: entry could not be removed', ['file' => basename($file)]);
+        }
     }
 
     private static function dir(): string
     {
         $d = base_path('storage/cache');
-        if (!is_dir($d)) {
-            @mkdir($d, 0750, true);
+        if (!is_dir($d) && !@mkdir($d, 0750, true) && !is_dir($d)) {
+            Logger::error('Cache: directory cannot be created', ['dir' => $d]);
         }
         return $d;
     }

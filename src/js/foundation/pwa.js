@@ -36,7 +36,11 @@ export function registerPwa({ url = "sw.js", scope, onUpdate, onOffline } = {}) 
                 globalThis.location.reload();
             });
             return reg;
-        }).catch(() => null)
+        }).catch((error) => {
+            // Offline support is optional; the app still works, but say why it is off.
+            console.warn("[pwa] service worker registration failed", error);
+            return null;
+        })
         : Promise.resolve(null);
 
     return {

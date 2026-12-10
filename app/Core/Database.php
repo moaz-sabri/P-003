@@ -46,11 +46,12 @@ final class Database
     {
         if (self::isSqlite()) {
             $path = base_path((string) env('DB_PATH', 'storage/db/app.sqlite'));
-            if ($path !== base_path(':memory:') && !is_dir(dirname($path))) {
-                @mkdir(dirname($path), 0750, true);
+            if ($path !== base_path(':memory:') && !is_dir(dirname($path)) && !@mkdir(dirname($path), 0750, true) && !is_dir(dirname($path))) {
+                throw new \RuntimeException('SQLite directory cannot be created: ' . dirname($path));
             }
-            if (!str_ends_with($path, ':memory:') && !is_file($path)) {
-                @touch($path); // Illuminate refuses a missing SQLite file (first run on a new host)
+            // Illuminate refuses a missing SQLite file (first run on a new host).
+            if (!str_ends_with($path, ':memory:') && !is_file($path) && !@touch($path)) {
+                throw new \RuntimeException('SQLite database file cannot be created: ' . $path);
             }
             return ['driver' => 'sqlite', 'database' => str_ends_with($path, ':memory:') ? ':memory:' : $path, 'prefix' => '', 'foreign_key_constraints' => true];
         }
