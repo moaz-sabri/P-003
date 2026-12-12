@@ -42,5 +42,5 @@
 3. **لا تدّعِ نجاح شيء لم تشغّله فعلاً.**
 
 ## 6. Docker
-- `docker compose up -d` · `docker compose down` · `docker compose logs -f`
+- `docker compose up -d` · `docker compose stop` · `docker compose logs -f` · phpMyAdmin: `docker compose --profile tools up -d`
 - الخدمات `{service}-{id}`، المنفذ `8{id}`، phpMyAdmin `9{id}`.
