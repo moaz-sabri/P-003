@@ -12,7 +12,7 @@
 `AI/RULES.md`, `AI/WORKFLOW.md`, `AGENTS.md`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/DEPLOYMENT.md`,
 `.editorconfig`, `.gitattributes`, `.gitignore`, `eslint.config.js`, `scripts/*.mjs` (build, serve, check, package),
 `src/js/foundation/**`, `src/sass/foundation/*`, `docker-compose.yml`, `docker/nginx/default.conf`, `.github/*`
-و(full-stack) `app/Core/*`, `docker/php/*`, `docker/mysql/my.cnf`.
+و(full-stack) `app/Core/*`, `docker/php/*`.
 إن احتاج أحدها تغييراً: اقترح القرار في Foundation، ثم `node tools/sync.mjs` لكل المشاريع.
 
 ## 3. البنية

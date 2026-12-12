@@ -28,7 +28,10 @@ services:
       MYSQL_USER: ${DB_USER:-app}
       MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
-    volumes: ["p003-mysql-data:/var/lib/mysql", "./docker/mysql/my.cnf:/etc/mysql/conf.d/app.cnf:ro"]
+    # Settings as flags, not a mounted my.cnf file (Docker on Windows mounts it world-writable and MySQL ignores it).
+    # Small footprint, so several projects run side by side; raise the buffer pool on a server with more data.
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--skip-name-resolve", "--local-infile=0", "--skip-log-bin", "--performance-schema=OFF", "--innodb-buffer-pool-size=64M", "--innodb-log-buffer-size=8M", "--innodb-redo-log-capacity=32M", "--max-connections=40", "--table-open-cache=200", "--table-definition-cache=400", "--thread-cache-size=4", "--tmp-table-size=16M", "--max-heap-table-size=16M", "--key-buffer-size=8M"]
+    volumes: ["p003-mysql-data:/var/lib/mysql"]
     healthcheck: { test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"], interval: 5s, retries: 30 }
     networks: [p003-network]
   phpmyadmin-003:
